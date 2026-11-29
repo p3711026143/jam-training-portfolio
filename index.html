@@ -1071,33 +1071,6 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
     </details>
   </div>
 </section>
-<section id="build" class="acc-sec">
-  <div class="wrap">
-    <details class="acc">
-      <summary><span class="eyebrow">Scope it yourself · a starting sketch</span><span class="acc-title">Pick what you need. We'll scope the rest.</span><span class="acc-icon" aria-hidden="true"></span></summary>
-      <div class="acc-body"><p class="lede" style="margin-bottom:28px">Every option below is something we have already built and shipped. Choose what fits your event and the sketch on the right updates. It is a conversation starter, not a quote.</p>
-    <div class="builder">
-      <form id="bform" onsubmit="return false">
-        <fieldset class="grp"><legend>Who is learning <small>pick any</small></legend><div class="picks" data-g="aud"></div></fieldset>
-        <fieldset class="grp"><legend>Lesson length <small>pick one</small></legend><div class="picks" data-g="len"></div></fieldset>
-        <fieldset class="grp"><legend>Media level <small>pick one</small></legend><div class="picks" data-g="media"></div></fieldset>
-        <fieldset class="grp"><legend>Languages <small>pick any</small></legend><div class="picks" data-g="lang"></div></fieldset>
-        <fieldset class="grp"><legend>Assessment <small>pick any</small></legend><div class="picks" data-g="assess"></div></fieldset>
-        <fieldset class="grp"><legend>Motivation <small>pick any</small></legend><div class="picks" data-g="mot"></div></fieldset>
-        <fieldset class="grp"><legend>Delivery <small>pick any</small></legend><div class="picks" data-g="del"></div></fieldset>
-      </form>
-      <aside class="sheet" aria-live="polite">
-        <div class="meta-row"><span>PROGRAMME SKETCH</span><span id="sDate"></span></div>
-        <h3 id="sTitle">Your programme</h3>
-        <div class="est" id="sEst"></div>
-        <ul id="sList"></ul>
-      </aside>
-    </div>
-  
-      </div>
-    </details>
-  </div>
-</section>
 <!-- CLOSE -->
 <section class="close">
   <div class="wrap close-grid">
@@ -1792,41 +1765,6 @@ $("#seg").querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
   $("#seg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===btn));drawMech(btn.dataset.m);});
 drawMech("list");
 
-/* ---------- BUILDER ---------- */
-const G={
- aud:{type:"checkbox",items:[["front","Security officers",1],["search","Search & screening teams",0],["sup","Supervisors & team leaders",1],["ctrl","Control room & CCTV",0],["stew","Stewards & volunteers",0]]},
- len:{type:"radio",items:[["3","3–5 minutes",0],["8","5–10 minutes",1],["13","10–15 minutes",0]]},
- media:{type:"radio",items:[["still","Illustrated stills + voice",0],["ai","Generated video, one consistent cast",1],["photo","Your own photos and plans",0]]},
- lang:{type:"checkbox",items:[["en","English",1],["fr","French",0],["es","Spanish",0],["more","Other languages",0]]},
- assess:{type:"checkbox",items:[["diag","Diagnostic",1],["prac","Practice, retry until right",1],["quiz","Module quiz from a pool",1],["final","Scenario final",1]]},
- mot:{type:"checkbox",items:[["xp","Points & levels",1],["badge","Badges",1],["league","Team league",0],["streak","Streaks",0]]},
- del:{type:"checkbox",items:[["s12","SCORM 1.2",1],["s04","SCORM 2004",0],["xapi","xAPI",0],["web","Web link, no LMS",0],["aid","Offline job aids",1],["rep","Readiness reporting",1],["upk","Content updates after go-live",1]]}
-};
-document.querySelectorAll(".picks").forEach(p=>{const g=G[p.dataset.g];
-  p.innerHTML=g.items.map(([v,l,on])=>`<label><input type="${g.type}" name="${p.dataset.g}" id="b-${p.dataset.g}-${v}" value="${v}" ${on?"checked":""}><span>${esc(l)}</span></label>`).join("");});
-const lbl=(g,v)=>G[g].items.find(x=>x[0]===v)[1];
-function sketch(){
-  const f=new FormData($("#bform"));const get=g=>f.getAll(g);
-  const aud=get("aud"),len=get("len")[0]||"8",media=get("media")[0]||"ai",lang=get("lang"),as=get("assess"),mot=get("mot"),del=get("del");
-  const HRS={front:8,search:3,sup:5,ctrl:3,stew:4};
-  const hours=aud.reduce((a,v)=>a+(HRS[v]||6),0)||6;
-  $("#sTitle").textContent=aud.length?aud.map(a=>lbl("aud",a).split(" ")[0]).join(" + ")+" pathway"+(aud.length>1?"s":""):"Choose who is learning";
-  const mins={"3":4,"8":8,"13":12}[len];
-  const lessons=Math.round(hours*60/mins);
-  const weeks=2+Math.ceil(lessons/8);
-  $("#sEst").innerHTML=`~${lessons} micro-lessons<small>About ${hours} hours of e-learning across ${aud.length||1} pathway${aud.length>1?"s":""}, at ~${mins} min a lesson. After discovery and a pilot, lessons go live in waves, on a schedule we agree with you.</small>`;
-  const L=[];
-  L.push(`${lang.length||1} language${lang.length>1?"s":""}: ${lang.map(v=>lbl("lang",v)).join(", ")||"English"}`);
-  L.push(`${lbl("media",media)}${media==="ai"?", checked for culture and continuity on every clip":media==="photo"?", using your own venue photos and plans":""}`);
-  L.push(`Mechanics matched to each topic from 40 interaction types`);
-  if(as.length)L.push(`Assessment: ${as.map(v=>lbl("assess",v).toLowerCase()).join(", ")}`);
-  if(mot.length)L.push(`Motivation: ${mot.map(v=>lbl("mot",v).toLowerCase()).join(", ")}. Never for speed`);
-  if(del.length)L.push(`Delivery: ${del.map(v=>lbl("del",v)).join(", ")}`);
-  L.push(`WCAG 2.2 AA, tested on every screen`);
-  $("#sList").innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join("");
-}
-$("#bform").addEventListener("change",sketch);sketch();
-
 
 /* ---------- metric counters ---------- */
 (()=>{const els=[...document.querySelectorAll(".metrics b")];if(!els.length||reduce||!("IntersectionObserver" in window))return;
@@ -1961,7 +1899,6 @@ function spy(){
 let spyT=0;window.addEventListener("scroll",()=>{if(!spyT)spyT=requestAnimationFrame(()=>{spyT=0;spy();});},{passive:true});spy();
 $("#totop").onclick=()=>{window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});(document.querySelector(".skip")||document.body).focus?.();};
 
-$("#sDate").textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase();
 })();
 </script>
 
