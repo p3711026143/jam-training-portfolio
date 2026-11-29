@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta charset="utf-8">
+<title>JAM Training Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="JAM Training: mobile micro-learning for security and event workforces, with live interactions and results from a 10,000-learner tournament programme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+/* Layout: a shift briefing. Narrative on the page, the learner's phone as the live exhibit. JAM Training palette. */
+:root{
+  /* JAM Event Services Brand Book: JAM Training sub-brand. Midnight Purple #402978, Royal Purple #653BB8, Lilac #946FDD; Granite #676767, Coin #A6AAA9, Cloud #DCDEE0; Dark Navy #181E30 */
+  --paper:#F5F5F6; --surface:#FFFFFF; --sunk:#ECEDEE; --ink:#181E30; --muted:#676767; --line:#DCDEE0;
+  --pitch:#402978; --pitch-soft:#EEE8FA; --signal:#653BB8; --signal-ink:#FFFFFF; --signal-soft:#F1ECFB;
+  --hivis:#E3D9F8; --hivis-ink:#402978; --jam-blue:#946FDD; --bezel:#181E30; --scene:#DCDEE0; --dot:#402978;
+  --logo-light:block; --logo-dark:none;
+  --f-display:"Arial Narrow","Archivo Narrow",Arial,sans-serif;
+  --f-body:"Trebuchet MS","Source Sans 3",Arial,sans-serif;
+  --f-mono:"Arial Narrow","Archivo Narrow",Arial,sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12151F; --surface:#181E30; --sunk:#222839; --ink:#EEF0F3; --muted:#B4B7BD; --line:#343A4C;
+  --pitch:#BBA6F2; --pitch-soft:#2A2550; --signal:#A98BF0; --signal-ink:#150C2D; --signal-soft:#28224A;
+  --hivis:#3D2F72; --hivis-ink:#EDE6FC; --jam-blue:#946FDD; --bezel:#000; --scene:#343A4C; --dot:#BBA6F2;
+  --logo-light:none; --logo-dark:block; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12151F; --surface:#181E30; --sunk:#222839; --ink:#EEF0F3; --muted:#B4B7BD; --line:#343A4C;
+  --pitch:#BBA6F2; --pitch-soft:#2A2550; --signal:#A98BF0; --signal-ink:#150C2D; --signal-soft:#28224A;
+  --hivis:#3D2F72; --hivis-ink:#EDE6FC; --jam-blue:#946FDD; --bezel:#000; --scene:#343A4C; --dot:#BBA6F2;
+  --logo-light:none; --logo-dark:block; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{color:var(--pitch);font-family:var(--f-display);line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:clamp(2.1rem,4.6vw,3.3rem);font-weight:800;text-transform:uppercase}
+h3{font-size:1.5rem;font-weight:700}
+p{margin:0}
+a{color:var(--pitch)}
+.eyebrow{font:600 .78rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.tape{background:linear-gradient(transparent 58%,var(--hivis) 58%,var(--hivis) 92%,transparent 92%);color:inherit;padding:0 .08em}
+section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:14px;margin-bottom:36px;max-width:780px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;z-index:50}
+.skip:focus{left:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* nav */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--paper)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:34px;width:auto}
+.brand .l{display:var(--logo-light)}.brand .d{display:var(--logo-dark)}
+/* hook video */
+.hook{margin-top:36px;position:relative;border-radius:18px;overflow:hidden;background:var(--bezel);aspect-ratio:16/9;max-width:100%}
+.hook video{width:100%;height:100%;display:block;object-fit:cover}
+.hook-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.hook-bar button{min-height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--surface);padding:0 16px;font-weight:600}
+.hook-bar span{font-size:.86rem;color:var(--muted)}
+.bigplay{position:absolute;inset:0;margin:auto;width:clamp(84px,14vw,128px);height:clamp(84px,14vw,128px);border-radius:50%;border:4px solid #fff;background:var(--signal);color:var(--signal-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 40px -8px rgba(0,0,0,.7);z-index:2}
+.bigplay svg{width:42%;height:42%;margin-left:8%}
+.bigplay span{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(20,14,38,.85);color:#fff;font:700 .95rem/1 var(--f-body);padding:9px 14px;border-radius:999px}
+.bigplay:hover{transform:scale(1.05)}
+.bigplay:focus-visible{outline:4px solid var(--hivis);outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){.bigplay{animation:bigpulse 2.2s ease-in-out infinite}@keyframes bigpulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--signal) 30%,transparent),0 12px 40px -8px rgba(0,0,0,.7)}}}
+.hook .unmute{position:absolute;right:14px;bottom:14px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--signal);color:var(--signal-ink);font-weight:700;box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
+.hook .tag{position:absolute;left:14px;top:14px;background:var(--surface);color:var(--ink);font:600 .72rem/1 var(--f-mono);letter-spacing:.08em;padding:6px 9px;border-radius:6px;text-transform:uppercase}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:3px solid var(--ink)}
+.metrics div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.metrics b{display:block;font:700 clamp(2.2rem,4.4vw,3.2rem)/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--pitch)}
+.metrics span{display:block;font-size:.9rem;color:var(--muted);margin-top:6px;line-height:1.35}
+.metrics div:first-child b{color:var(--signal)}
+.src-note{font-size:.8rem;color:var(--muted);margin-top:10px}
+@media (max-width:760px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* security demos */
+.pass{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--surface)}
+.pass-top{background:var(--pitch);color:var(--surface);padding:8px 12px;display:flex;justify-content:space-between;font:600 .72rem/1.2 var(--f-mono);letter-spacing:.06em}
+.pass-body{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px}
+.pf{display:block;width:100%;text-align:start;border:1.5px solid var(--line);margin-bottom:3px;background:none;border-radius:8px;padding:4px 6px;min-height:44px;font-size:.84rem;line-height:1.25}
+.pf small{display:block;font:600 .62rem/1.2 var(--f-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.pf:hover:not(:disabled){border-color:var(--line)}
+.pf.hit{border:2px solid var(--signal);background:var(--signal-soft)}
+.pf.miss{opacity:.45}
+.face{aspect-ratio:3/4;background:var(--sunk);border-radius:6px;display:grid;place-items:center}
+.zones{display:flex;gap:4px}
+.zones i{font:700 .8rem/1 var(--f-mono);font-style:normal;width:22px;height:22px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:4px}
+.cam{position:relative;border-radius:10px;overflow:hidden;background:#0d0b14}
+.cam canvas,.cam video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.cam .hud{position:absolute;inset:8px 10px auto;display:flex;justify-content:space-between;font:600 .7rem/1 var(--f-mono);color:#E9E6F2;letter-spacing:.06em}
+.cam .rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#E9E6F2;margin-right:5px}
+.markbtn{min-height:56px;border-radius:999px;border:0;background:var(--signal);color:var(--signal-ink);font:700 1rem/1 var(--f-body);letter-spacing:.04em}
+.sheetline{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;line-height:1.35;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.sheetline.out{text-decoration:line-through;opacity:.5}
+.report{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:6px;font:500 .78rem/1.4 var(--f-mono)}
+.tab.sec{border-color:var(--pitch)}
+.tabgrp{font:600 .7rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);align-self:center;flex:none;padding:0 4px}
+.concept{display:inline-block;background:var(--hivis);color:var(--hivis-ink);font:600 .7rem/1 var(--f-mono);letter-spacing:.08em;padding:5px 8px;border-radius:5px;text-transform:uppercase}
+.top nav{display:flex;gap:18px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.92rem;white-space:nowrap;padding:12px 0;border-bottom:3px solid transparent}
+.top nav a.on{color:var(--ink);border-bottom-color:var(--signal);font-weight:600}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:760px){.top .wrap{gap:12px}.top nav{gap:14px;padding-block:4px}.brand img{height:28px}}
+
+/* hero */
+.hero{background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 230%27%3E%3Cpath d=%27M100 6 194 60v110l-94 54-94-54V60z%27 fill=%27none%27 stroke=%27%23653BB8%27 stroke-opacity=%27.07%27 stroke-width=%278%27/%3E%3C/svg%3E") no-repeat right -120px top 20px/520px auto;padding-block:clamp(36px,6vw,72px) 56px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5.3rem);font-weight:800;text-transform:uppercase;line-height:.9}
+.hero .lede{margin-top:22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.ghost{color:var(--ink);background:transparent}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:2px solid var(--ink)}
+.facts div{padding:14px 14px 0 0}
+.facts b{display:block;font:800 2.4rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.facts span{font-size:.86rem;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding-bottom:12px}}
+
+/* phone */
+.phone{width:min(340px,100%);margin:0 auto;background:var(--bezel);border-radius:42px;padding:12px;box-shadow:0 30px 60px -30px rgba(10,20,15,.55)}
+.phone .scr{background:var(--surface);border-radius:31px;min-height:600px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.p-bar{display:flex;align-items:center;gap:8px;padding:16px 18px 8px;font:500 .72rem/1 var(--f-mono);color:var(--muted)}
+.p-bar .dots{display:flex;gap:4px;margin-left:auto}
+.p-bar .dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--pitch);display:block}
+.p-bar .dots i.on{background:var(--pitch)}
+.p-body{padding:6px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.kick{font:600 .7rem/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pitch)}
+.sh{font:700 1.45rem/1.05 var(--f-display);text-transform:none}
+.lead{background:var(--sunk);border-radius:8px;padding:10px 12px;font-size:.92rem;line-height:1.45}
+.q{border-left:4px solid var(--signal);background:var(--signal-soft);padding:9px 12px;border-radius:0 8px 8px 0;font-size:.93rem;line-height:1.4}
+.q b{background:linear-gradient(transparent 55%,var(--hivis) 55%);color:inherit}
+.slotnote{font-size:.74rem;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.fb .slotnote{display:block;margin-top:6px;padding-top:6px}
+.fb:has(.slot) ~ .slotnote{display:none}
+.howto{font-size:.78rem;color:var(--muted);margin-top:-4px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;background:var(--surface);border:2px solid var(--pitch);border-radius:10px;padding:11px 12px;min-height:48px;font-size:.9rem;line-height:1.35;transition:opacity .2s,transform .15s}
+.opt:hover:not(:disabled){transform:translateY(-1px)}
+.opt:disabled{opacity:.45;cursor:default}
+.opt.picked{box-shadow:0 0 0 3px var(--hivis);opacity:1}
+.opts{display:grid;gap:8px}
+.fb{border-radius:10px;padding:10px 12px;font-size:.88rem;line-height:1.4;display:flex;gap:10px;align-items:flex-start;background:var(--sunk)}
+.fb:empty{display:none}
+.mark{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 .95rem/1 var(--f-body)}
+.mark.good{background:var(--pitch);color:var(--surface)}
+.mark.bad{background:var(--ink);color:var(--paper)}
+.mark.mid{background:var(--hivis);color:var(--hivis-ink);border:2px solid var(--ink)}
+.actions{margin-top:auto;display:flex;gap:8px}
+.go{flex:1;min-height:48px;border-radius:999px;border:0;background:var(--signal);color:var(--signal-ink);font-weight:600}
+.go.alt{background:transparent;border:2px solid var(--pitch);color:var(--ink)}
+.go:disabled{opacity:.35;cursor:default}
+.meta{font:500 .72rem/1.3 var(--f-mono);color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.go.breathe{animation:breathe 1.6s ease-in-out 3}}
+@keyframes breathe{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--signal) 25%,transparent)}}
+
+/* deck */
+.deck{position:relative;height:178px;touch-action:pan-y}
+.card{position:absolute;inset:0;background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px;user-select:none;cursor:grab;box-shadow:0 8px 0 -2px var(--sunk),0 16px 0 -6px var(--line)}
+.card .ic{width:40px;height:40px;color:var(--pitch)}
+.card p{font:600 1.2rem/1.2 var(--f-display)}
+.card .hint{position:absolute;top:12px;font:700 .75rem/1 var(--f-mono);padding:4px 7px;border-radius:5px;opacity:0;border:2px solid currentColor}
+.card .hint.l{left:12px}.card .hint.r{right:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stamp{border:3px double var(--pitch);color:var(--pitch);border-radius:8px;padding:12px;text-align:center;font:600 .8rem/1.4 var(--f-mono);letter-spacing:.06em;transform:rotate(-2deg);margin-block:8px}
+.stamp b{display:block;font:800 1.6rem/1.1 var(--f-display);letter-spacing:.02em}
+.bigtick{width:64px;height:64px;border-radius:50%;background:var(--pitch);color:var(--surface);display:grid;place-items:center;margin:8px auto 0;font:800 2rem/1 var(--f-body)}
+
+/* consequence */
+.scene{position:relative;border-radius:10px;overflow:hidden;background:var(--scene);aspect-ratio:16/9}
+.scene svg,.scene img{width:100%;height:100%;display:block}
+.scene.grey svg,.scene.grey img{filter:grayscale(1) brightness(.75)}
+.badge{position:absolute;inset:0;display:grid;place-items:center}
+.badge span{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:800 2.4rem/1 var(--f-body);border:4px solid var(--surface)}
+.conf{display:flex;gap:6px}
+.conf button{flex:1;min-height:44px;border:2px solid var(--pitch);background:var(--surface);border-radius:8px;font-size:.78rem;line-height:1.15;padding:4px}
+
+/* chat */
+.thread{display:flex;flex-direction:column;gap:8px;max-height:230px;overflow-y:auto;padding-right:2px}
+.bub{max-width:86%;padding:8px 11px;border-radius:14px;font-size:.87rem;line-height:1.35}
+.bub.fan{background:var(--sunk);border-bottom-left-radius:4px;align-self:flex-start}
+.bub.me{background:var(--pitch);color:var(--surface);border-bottom-right-radius:4px;align-self:flex-end}
+.bub small{display:block;font:600 .66rem/1 var(--f-mono);opacity:.75;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.mood{display:grid;gap:4px}
+.mood .track{height:12px;border-radius:999px;background:var(--sunk);position:relative;overflow:hidden;border:1px solid var(--line)}
+.mood .fill{position:absolute;inset:0 auto 0 0;background:var(--pitch);transition:width .5s}
+.mood .lbl{display:flex;justify-content:space-between;font:500 .68rem/1 var(--f-mono);color:var(--muted)}
+.mood .now{font:600 .78rem/1 var(--f-body)}
+
+/* estimate */
+.sq{background:var(--sunk);border-radius:10px;padding:8px}
+.sq svg{width:100%;display:block}
+
+/* order */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--pitch);background:var(--surface);border-radius:999px;padding:7px 12px;min-height:44px;font-size:.84rem}
+.chip:disabled{opacity:.3}
+.call{display:grid;gap:4px;counter-reset:c;min-height:40px}
+.call li{list-style:none;display:flex;gap:8px;font-size:.84rem;align-items:baseline}
+.call li::before{counter-increment:c;content:counter(c);font:700 .72rem/1 var(--f-mono);background:var(--pitch);color:var(--surface);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;flex:none}
+.call{padding:0;margin:0}
+
+/* hotspot */
+.plan{position:relative;border-radius:10px;overflow:hidden;background:var(--sunk)}
+.plan svg{width:100%;display:block}
+.hs{cursor:pointer}
+.hs .ring{fill:transparent;stroke:transparent;stroke-width:3}
+.hs.found .ring{stroke:var(--signal);fill:color-mix(in srgb,var(--signal) 18%,transparent)}
+.hs.pulse .ring{stroke:var(--hivis);stroke-dasharray:4 4}
+@media (prefers-reduced-motion:no-preference){.hs.pulse .ring{animation:spin 1s linear infinite}}
+@keyframes spin{to{stroke-dashoffset:16}}
+.hs:focus{outline:none}.hs:focus-visible .ring{stroke:var(--signal);stroke-dasharray:3 3}
+.found-list{display:grid;gap:6px;padding:0;margin:0;list-style:none}
+.found-list li{font-size:.8rem;line-height:1.35;display:flex;gap:8px}
+.found-list li b{font:700 .72rem/1 var(--f-mono);background:var(--signal);color:var(--signal-ink);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;flex:none}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--pitch);text-decoration:underline;font-size:.84rem;align-self:flex-start;min-height:44px}
+.obj{font-size:.76rem;color:var(--muted);line-height:1.3;margin-top:-6px}
+.slot{display:inline-block;background:var(--hivis);color:var(--hivis-ink);border:1.5px dashed var(--pitch);border-radius:6px;padding:0 6px;font-weight:600;font-size:.92em;white-space:normal}
+.slot::before{content:"✎ ";font-weight:400}
+.sample{font:600 .68rem/1.3 var(--f-mono);letter-spacing:.04em;color:var(--hivis-ink);background:var(--hivis);border-radius:5px;padding:5px 8px;margin-top:-4px}
+.obj b{color:var(--pitch);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dash{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.dash-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.dash-top b{font:700 1.15rem/1.1 var(--f-display);text-transform:uppercase}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpis div{padding:14px 16px;border-right:1px solid var(--line)}
+.kpis b{display:block;font:700 1.9rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.kpis span{font-size:.8rem;color:var(--muted)}
+.roster{width:100%;min-width:560px;font-size:.88rem}
+.roster td:first-child{font:600 .9rem/1.3 var(--f-body);text-transform:none;width:auto}
+.st{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:.82rem;padding:3px 9px;border-radius:999px;border:1.5px solid currentColor}
+.st.ok{color:var(--pitch)}.st.no{color:var(--muted);border-style:dashed}
+.bar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--pitch)}
+.offer2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.offer2{grid-template-columns:1fr}}
+
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:28px;scrollbar-width:thin}
+.tab{flex:none;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;font-size:.92rem;display:flex;gap:8px;align-items:center}
+.tab[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.tab small{font:500 .7rem/1 var(--f-mono);opacity:.7}
+.notes{display:grid;gap:22px}
+.notes h3{font-size:2rem;text-transform:uppercase}
+.notes .src{font:500 .8rem/1.4 var(--f-mono);color:var(--muted)}
+.note{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding-top:14px;border-top:1px solid var(--line)}
+.note dt{font:600 .74rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pitch)}
+.note dd{margin:0;font-size:.98rem}
+.note dd ul{margin:0;padding-left:1.1em}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.note{grid-template-columns:1fr;gap:4px}}
+
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.loop li{list-style:none;padding:18px 18px 18px 0;border-top:4px solid var(--ink);position:relative}
+.loop li::before{counter-increment:s;content:"0" counter(s);font:700 .8rem/1 var(--f-mono);color:var(--signal)}
+.loop li h4{font-size:1.45rem;text-transform:uppercase;margin:10px 0 6px}
+.loop li p{font-size:.92rem;color:var(--muted)}
+.loop li:nth-child(1){border-color:var(--signal)}
+.loop{padding:0;margin:0}
+@media (max-width:860px){.loop{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.loop{grid-template-columns:1fr}}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.rule b{font:700 1.1rem/1.1 var(--f-display);text-transform:uppercase;display:block;margin-bottom:6px}
+.rule p{font-size:.9rem;color:var(--muted)}
+@media (max-width:860px){.rules{grid-template-columns:1fr}}
+
+/* case */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.case dl{margin:0;display:grid;gap:0}
+.case dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding-block:12px;border-top:1px solid var(--line)}
+.case dt{font:600 .74rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.case dd{margin:0}
+.paths{display:grid;gap:14px}
+.morepaths summary{cursor:pointer;font-weight:700;color:var(--pitch);padding:10px 0;min-height:44px}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.path h3{text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.path h3 small{font:500 .78rem/1 var(--f-mono);color:var(--muted);text-transform:none}
+.mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0;list-style:none}
+.mods li{font-size:.78rem;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--paper)}
+.levels{display:flex;gap:0;margin-top:14px;font:600 .74rem/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.05em}
+.levels span{flex:1;padding:8px 6px;border-top:4px solid var(--line);color:var(--muted)}
+.levels span:last-child{border-color:var(--pitch);color:var(--ink)}
+@media (max-width:860px){.case{grid-template-columns:1fr}.case dl div{grid-template-columns:1fr;gap:2px}}
+
+/* mechanic switch */
+.mech{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tiles .opt{flex-direction:column;align-items:center;text-align:center;font-size:.78rem;padding:10px 6px}
+.tiles .opt svg{width:30px;height:30px;color:var(--pitch)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.doors .opt{flex-direction:column;justify-content:flex-end;min-height:170px;border-radius:40px 40px 8px 8px;font-size:.76rem;text-align:center;align-items:center;background:linear-gradient(var(--pitch-soft),var(--surface))}
+.doors .opt i{font:800 1.6rem/1 var(--f-display);font-style:normal;color:var(--pitch);margin-bottom:auto;padding-top:14px}
+.chatopts .opt{border-radius:16px 16px 16px 4px;font-style:italic}
+.whypick{display:grid;gap:14px}
+.whypick .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding-top:12px;border-top:1px solid var(--line)}
+.whypick .row b{font:700 1.2rem/1 var(--f-display);text-transform:uppercase}
+.whypick .row p{font-size:.93rem;color:var(--muted)}
+@media (max-width:860px){.mech{grid-template-columns:1fr}}
+
+/* principles table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .74rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+td:first-child{font:700 1.08rem/1.15 var(--f-display);text-transform:uppercase;width:22%}
+td small{display:block;font:400 .78rem/1.3 var(--f-body);text-transform:none;color:var(--muted);margin-top:4px}
+tr:last-child td{border-bottom:0}
+
+/* a11y */
+.a11y{display:block}
+.a11y .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+@media (max-width:860px){.a11y .checks{grid-template-columns:1fr}}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.checks li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding-block:12px;border-top:1px solid var(--line)}
+.checks code{font:600 .76rem/1.6 var(--f-mono);color:var(--pitch)}
+.checks b{display:block}
+.checks span{color:var(--muted);font-size:.92rem}
+.ghostline{height:10px;border-radius:5px;background:var(--sunk)}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tf span{min-height:40px;border-radius:999px;display:grid;place-items:center;font-size:.82rem;font-weight:600;border:2px solid var(--pitch)}
+.tf span.fill{background:var(--pitch);color:var(--surface)}
+.pill{justify-self:start;border:1.5px dashed var(--muted);border-radius:999px;padding:4px 10px;font-size:.74rem;color:var(--muted)}
+.cap{font-size:.82rem;color:var(--muted);margin-top:10px}
+@media (max-width:860px){.a11y{grid-template-columns:1fr}}
+
+/* process */
+.tracks{display:grid;gap:18px}
+.track{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.track > b{font:800 1.3rem/1 var(--f-display);text-transform:uppercase}
+.steps{display:flex;gap:0;overflow-x:auto;padding:0;margin:0;list-style:none}
+.steps li{flex:1 0 120px;padding:12px;border:2px solid var(--ink);margin-left:-2px;background:var(--surface);font-size:.86rem;line-height:1.3}
+.steps li:first-child{border-radius:var(--r) 0 0 var(--r);margin-left:0}
+.steps li:last-child{border-radius:0 var(--r) var(--r) 0}
+.steps li code{display:block;font:600 .7rem/1 var(--f-mono);color:var(--signal);margin-bottom:6px}
+.steps li.gate{background:var(--hivis);color:var(--hivis-ink)}
+.steps li.gate code{color:var(--hivis-ink)}
+.gate-note{font-size:.9rem;color:var(--muted);margin-top:8px}
+@media (max-width:700px){.track{grid-template-columns:1fr}}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+@media (max-width:860px){.qa{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.qa{grid-template-columns:1fr}}
+
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:start}
+.grp{border:0;padding:0;margin:0 0 22px}
+.grp legend{font:700 1.2rem/1 var(--f-display);text-transform:uppercase;margin-bottom:10px;padding:0}
+.grp legend small{font:400 .8rem/1 var(--f-body);text-transform:none;color:var(--muted);margin-left:6px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative}
+.picks input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.picks span{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:var(--surface);font-size:.9rem}
+.picks input:checked + span{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.picks input:checked + span::before{content:"✓";font-weight:800}
+.picks input:focus-visible + span{outline:3px solid var(--signal);outline-offset:2px}
+.sheet{position:sticky;top:76px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:20px;display:grid;gap:12px}
+.sheet h3{text-transform:uppercase;font-size:1.6rem}
+.sheet .meta-row{display:flex;justify-content:space-between;font:500 .74rem/1 var(--f-mono);color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:10px}
+.sheet ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.92rem}
+.sheet .est{font:800 2rem/1 var(--f-display)}
+.sheet .est small{font:400 .82rem/1.3 var(--f-body);color:var(--muted);display:block;margin-top:4px}
+@media (max-width:900px){.builder{grid-template-columns:1fr}.sheet{position:static}}
+
+/* close */
+.close{background:#402978 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 230%27%3E%3Cpath d=%27M100 6 194 60v110l-94 54-94-54V60z%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-opacity=%27.08%27 stroke-width=%2710%27/%3E%3C/svg%3E") no-repeat right -60px center/360px auto;color:#FFFFFF;border-top:0}
+.close h2{color:#FFFFFF}
+.close .lede{color:#ECE6FA}
+.close .tape{background:none;color:#D9CCF7;padding:0}
+.close .eyebrow{color:#D9CCF7!important}
+.close-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.offer{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.offer li{border-top:1px solid rgba(255,255,255,.25);color:#FFFFFF;padding-top:10px;display:flex;gap:12px}
+.offer li b{font:700 .78rem/1.6 var(--f-mono);color:#D9CCF7;min-width:62px}
+footer{padding-block:28px;font-size:.82rem;color:var(--muted)}
+@media (max-width:860px){.close-grid{grid-template-columns:1fr}}
+
+/* tender sections */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.why .n{font:600 .74rem/1 var(--f-mono);color:var(--signal);letter-spacing:.1em}
+.why h3{font-size:1.5rem;text-transform:uppercase}
+.why p{color:var(--muted);font-size:.95rem}
+.why .proof{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:.86rem;display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.why .proof b{font:700 1.3rem/1 var(--f-display);color:var(--pitch)}
+.why article{position:relative;transition:transform .15s,box-shadow .15s,border-color .15s}
+.why article:hover{transform:translateY(-3px);border-color:var(--signal);box-shadow:0 10px 24px -14px rgba(64,41,120,.45)}
+.why .proof a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--signal);color:var(--signal-ink);font-weight:700;font-size:.86rem;text-decoration:none;white-space:nowrap}
+.why .proof a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.why article:hover .proof a,.why .proof a:focus-visible{background:var(--pitch)}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.why{grid-template-columns:1fr}}
+.scope td:first-child{width:26%}
+.scope td:nth-child(3){font:500 .8rem/1.4 var(--f-mono);color:var(--muted);width:20%}
+.std{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.std span{border:1.5px solid var(--pitch);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.86rem;font-weight:600;background:var(--surface)}
+.std span::before{content:"✓ ";color:var(--pitch)}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,260px);gap:20px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory}
+.shot{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;margin:0}
+.shot .ph{background:var(--bezel);border-radius:30px;padding:9px}
+.shot .ph img{display:block;width:100%;height:auto;border-radius:22px;aspect-ratio:468/1012;object-fit:cover;object-position:top;background:var(--surface)}
+.shot figcaption{display:grid;gap:4px}
+.shot figcaption b{font:700 1.15rem/1.1 var(--f-display);text-transform:uppercase}
+.shot figcaption small{font:600 .7rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pitch)}
+.shot figcaption span{font-size:.88rem;color:var(--muted);line-height:1.4}
+.ph{position:relative}
+.pin{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:var(--signal);color:var(--signal-ink);font:700 .8rem/1 var(--f-body);display:grid;place-items:center;box-shadow:0 2px 8px rgba(20,14,40,.45);padding:0}
+.pin::before{content:"";position:absolute;inset:-8px}
+.pin[aria-pressed="true"]{background:var(--hivis);color:var(--hivis-ink);outline:3px solid var(--signal)}
+.pop{position:absolute;z-index:3;width:min(210px,82%);transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 12px 10px;font-size:.84rem;line-height:1.35;box-shadow:0 12px 28px -10px rgba(20,14,40,.6)}
+.pop::after{content:"";position:absolute;left:var(--ax,50%);width:12px;height:12px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.pop.below::after{top:-6px}.pop.above::after{bottom:-6px}
+.pop b{display:block;font:700 .7rem/1 var(--f-mono);letter-spacing:.08em;color:var(--hivis);margin-bottom:4px}
+.pop button{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;background:transparent;color:var(--paper);font-size:1rem;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.pin[aria-pressed="false"]{animation:pinpulse 2s ease-in-out infinite}@keyframes pinpulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--signal) 30%,transparent)}}.pop{animation:popin .18s ease-out}@keyframes popin{from{opacity:0;transform:translateX(-50%) scale(.92)}}}
+.pin-note{font-size:.88rem;line-height:1.4;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--signal);border-radius:8px;padding:8px 10px;min-height:3.4em}
+.stage{display:inline-flex;align-items:center;gap:6px;font:700 .72rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;width:max-content}
+.stage.i{background:var(--signal);color:var(--signal-ink)}
+.stage.n{background:var(--surface);color:var(--pitch);border:1.5px solid var(--pitch)}
+.journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0 0 26px;padding:0;list-style:none;position:relative}
+.journey::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:3px;background:var(--line);z-index:0}
+.journey li{position:relative;z-index:1;display:flex;justify-content:center}
+.jstep{display:grid;justify-items:center;gap:6px;background:none;border:0;padding:0 4px;cursor:pointer;color:var(--muted);min-height:44px;text-align:center}
+.jstep .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:3px solid var(--line);font:700 1.05rem/1 var(--f-display);color:var(--muted);transition:background .2s,border-color .2s,color .2s,transform .2s}
+.jstep .lab{font:700 1rem/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.jstep .sub{font-size:.74rem;line-height:1.2}
+.jstep:hover .dot{border-color:var(--signal);color:var(--signal)}
+.jstep[aria-current="step"] .dot{background:var(--signal);border-color:var(--signal);color:#fff;transform:scale(1.08)}
+.jstep[aria-current="step"]{color:var(--pitch)}
+.jstep.done .dot{border-color:var(--pitch);color:var(--pitch)}
+@media (max-width:640px){.journey{grid-template-columns:repeat(6,minmax(64px,1fr));overflow-x:auto;padding-bottom:6px}.jstep .sub{display:none}.jstep .lab{font-size:.82rem}}
+.gal{position:relative}
+.gal .navbtn{position:absolute;top:38%;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:var(--pitch);color:#fff;font-size:1.3rem;box-shadow:0 8px 20px -8px rgba(24,30,48,.6);display:grid;place-items:center}
+.gal .navbtn:disabled{opacity:.25}
+.gal .prev{left:-8px}.gal .next{right:-8px}
+.shots:has(.shot:not([hidden]):only-of-type){justify-content:start}
+@media (max-width:640px){.gal .navbtn{top:30%}}
+.shots{scrollbar-width:none;scroll-behavior:smooth;mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}
+.shots::-webkit-scrollbar{display:none}
+.shot{transition:opacity .25s,transform .25s}
+.shot.dim{opacity:.55}
+.shot.cur{transform:translateY(-4px)}
+.scroll-hint{font-size:.82rem;color:var(--muted);margin-top:4px}
+.showall{margin-left:8px;min-height:36px;padding:4px 14px;border-radius:999px;border:2px solid var(--pitch);background:var(--surface);color:var(--pitch);font-weight:700;font-size:.85rem}
+.showall[aria-pressed="true"]{background:var(--pitch);color:#fff}
+.curr td:first-child{width:8%;font:700 .9rem/1 var(--f-mono);color:var(--signal)}
+.curr td:nth-child(2){font:700 1.05rem/1.15 var(--f-display);text-transform:uppercase;width:24%}
+.curr td:nth-child(4){font-size:.84rem;color:var(--muted);width:24%}
+.curr tr.grp td{background:var(--pitch-soft);font:700 .78rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pitch)}
+.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;counter-reset:ph}
+.phases li{border-top:4px solid var(--pitch);padding:16px 14px 0 0;display:grid;gap:8px;align-content:start}
+.phases li:nth-child(odd){border-color:var(--signal)}
+.phases .wk{font:600 .74rem/1 var(--f-mono);color:var(--muted);letter-spacing:.08em}
+.phases h4{font-size:1.35rem;text-transform:uppercase}
+.phases ul{margin:0;padding-left:1.05em;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.phases .you{font-size:.82rem;border-top:1px dashed var(--line);padding-top:8px}
+.phases .you b{color:var(--ink)}
+@media (max-width:900px){.phases{grid-template-columns:1fr 1fr;row-gap:24px}}
+@media (max-width:520px){.phases{grid-template-columns:1fr}}
+.gov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+@media (max-width:860px){.gov{grid-template-columns:1fr}}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.team article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start}
+.team .av{width:44px;height:44px;border-radius:50%;background:var(--pitch-soft);color:var(--pitch);display:grid;place-items:center}
+.team .av svg{width:24px;height:24px}
+.team b{font:700 1.1rem/1.1 var(--f-display);text-transform:uppercase}
+.team p{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){.team{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.team{grid-template-columns:1fr}}
+.risk td:first-child{font:700 1rem/1.2 var(--f-display);text-transform:uppercase;width:28%}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.models article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px}
+.models article.rec{border:2px solid var(--signal);position:relative}
+.models .rtag{position:absolute;top:-12px;left:18px;background:var(--signal);color:var(--signal-ink);font:600 .7rem/1 var(--f-mono);letter-spacing:.08em;padding:6px 9px;border-radius:5px;text-transform:uppercase}
+.models h3{font-size:1.6rem;text-transform:uppercase}
+.models .for{font-size:.9rem;color:var(--muted)}
+.models ul{margin:0;padding-left:1.1em;display:grid;gap:5px;font-size:.92rem}
+.models .price{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font:500 .78rem/1.4 var(--f-mono);color:var(--muted)}
+@media (max-width:900px){.models{grid-template-columns:1fr}}
+.summary-box{background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:36px}
+.summary-box h3{text-transform:uppercase;font-size:1.4rem;margin-bottom:8px}
+.summary-box ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.95rem}
+@media (max-width:760px){.summary-box{grid-template-columns:1fr}}
+
+/* navigation */
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.acc-sec{padding-block:0;border-top:0}
+.acc{border-top:1px solid var(--line)}
+.acc-sec:last-of-type .acc,#build .acc{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:6px;padding:22px 0;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .eyebrow{grid-column:1}
+.acc-title{grid-column:1;font:700 clamp(1.45rem,3vw,2.1rem)/1.05 var(--f-display);text-transform:uppercase;text-wrap:balance}
+.acc-icon{grid-column:2;grid-row:1/3;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;position:relative;flex:none}
+.acc-icon::before,.acc-icon::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .2s,opacity .2s}
+.acc-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc[open] .acc-icon{background:var(--ink)}
+.acc[open] .acc-icon::before{background:var(--paper)}
+.acc[open] .acc-icon::after{opacity:0}
+.acc summary:hover .acc-title{color:var(--pitch)}
+.acc summary:focus-visible{outline:3px solid var(--signal);outline-offset:4px}
+.acc-body{padding-bottom:56px}
+#detail{padding-bottom:24px}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:600;box-shadow:0 8px 24px -8px rgba(20,14,40,.5)}
+
+/* UI skins: same lesson, different look */
+.skin-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:860px){.skin-wrap{grid-template-columns:1fr}}
+.skins{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.skins button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:.9rem}
+.skins button[aria-pressed="true"]{border-color:var(--pitch);box-shadow:0 0 0 3px var(--pitch-soft)}
+.skins .sw{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.08)}
+.skin-note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--signal);border-radius:8px;padding:12px 14px;font-size:.95rem;min-height:3.5em}
+.tb{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:14px;margin-bottom:14px}
+.tb h3{font-size:1.15rem;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media (max-width:520px){.tb-grid{grid-template-columns:1fr}}
+.tb label{display:grid;gap:5px;font-size:.84rem;font-weight:600;color:var(--ink)}
+.tb .row{display:flex;align-items:center;gap:8px}
+.tb input[type=color]{width:46px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:2px;cursor:pointer;flex:none}
+.tb .hex{font:500 .82rem/1 var(--f-mono);color:var(--muted)}
+.tb select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 8px;font:inherit;font-weight:400}
+.tb input[type=range]{width:100%;accent-color:var(--signal);min-height:28px}
+.tb .val{font:500 .8rem/1 var(--f-mono);color:var(--muted);margin-left:auto}
+.tb-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tb-actions button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--pitch);background:var(--surface);color:var(--pitch);font-weight:700}
+.tb-actions button.solid{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
+.checks2{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1.5px solid currentColor}
+.chk.ok{color:var(--pitch)}.chk.no{color:#B42318}
+.tb textarea{width:100%;min-height:120px;font:500 .78rem/1.4 var(--f-mono);border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--sunk);color:var(--ink)}
+#skinPhone .p-body{zoom:var(--ui-zoom,1)}
+#skinPhone.rounded-custom .opt,#skinPhone.rounded-custom .go,#skinPhone.rounded-custom .lead,#skinPhone.rounded-custom .q,#skinPhone.rounded-custom .fb,#skinPhone.rounded-custom .stamp,#skinPhone.rounded-custom .sample,#skinPhone.rounded-custom .card,#skinPhone.rounded-custom .chip,#skinPhone.rounded-custom .bub{border-radius:var(--ui-r)!important}
+#skinPhone.rounded-custom .go{box-shadow:inset 0 0 0 2px var(--btn-edge,transparent)}
+#skinPhone.rounded-custom .scr{border-radius:calc(var(--ui-r) + 8px)}
+.adjust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;padding:0;list-style:none}
+.adjust li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:.9rem;color:var(--muted)}
+.adjust li b{display:block;color:var(--ink);font-family:var(--f-display);text-transform:uppercase;font-size:1rem;margin-bottom:2px}
+@media (max-width:520px){.adjust{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<a class="skip" href="#why">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img class="l" src="jam-training-primary.png" alt="JAM Training" width="72" height="34"><img class="d" src="jam-training-white.png" alt="JAM Training" width="72" height="34"></div>
+    <nav aria-label="Sections" id="topnav">
+      <a href="#why">Why us</a><a href="#proof">Proof</a><a href="#look">Your look</a><a href="#lab">Try it</a><a href="#curriculum">Ideas</a><a href="#delivery">Delivery</a><a href="#detail">In detail</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Security training · mobile micro-learning</p>
+        <h1 style="margin-top:14px">Officers who know <span class="tape">what to do</span> before it happens.</h1>
+        <p class="lede">Our e-learning team offers a complete, mobile-first security e-learning programme, designed and built in-house. Officers learn in short lessons on their own phone, built around the decisions they make on shift, and your managers can see who has passed, by venue and role. Our last programme trained more than 10,000 crowd-safety marshals and supervisors for one of the biggest tournaments in the region, including ten shipped security and safety lessons.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#why">Why choose us</a>
+          <a class="btn ghost" href="#lab">Try the demos</a>
+        </div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Live sample lesson"><div class="scr" id="heroScr"></div></div>
+        <p class="cap" style="text-align:center">This phone is live. Check the pass: tap every problem. Sample content; yours replaces it.</p>
+      </div>
+    </div>
+    <figure class="hook" style="margin-inline:0;margin-bottom:0">
+      <video id="hook" src="hook.mp4" poster="hook-poster.jpg" playsinline preload="metadata" aria-label="Sample course opening film for a Hanoi programme, with English captions: a narrator welcomes new stewards while they greet fans, guide a wheelchair user up a ramp, and spot an unattended bag and call it in on the radio."></video>
+      <button type="button" class="bigplay" id="hookBig" aria-label="Play the film, with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg><span>▶ Play the film</span></button><button type="button" class="unmute" id="hookUnmute" hidden>🔊 Tap for sound</button><span class="tag">Sample course opening · Hanoi programme · 68 s</span>
+    </figure>
+    <div class="hook-bar">
+      <button id="hookPlay" type="button">▶ Play the hook</button>
+      <button id="hookSound" type="button" aria-pressed="true">Sound on</button>
+      <button id="hookCC" type="button" aria-pressed="true">CC on</button>
+      <button id="hookDesc" type="button" aria-expanded="false">Describe the film</button>
+      <span>Every lesson opens on a story like this one, with your own approved animated cast. English captions are on by default, as in every course we deliver.</span>
+    </div>
+    <p id="hookText" class="cap" hidden>A sample opening film made for a programme in Hanoi, Vietnam. Stewards in hi-vis vests greet fans at a stadium gate, guide an older couple, help a wheelchair user up a ramp and assist a family. In the stands, a steward notices a bag left under a seat and calls it in on the radio. A narrator welcomes the new team, explains that fans trust them to keep them safe, and says the lessons are short and done on their phone. The film closes with city scenes.</p>
+    <div class="metrics" aria-label="Results in numbers">
+      <div><b>10,000+</b><span>marshals and supervisors on one tournament programme</span></div>
+      <div><b>47</b><span>micro-lessons built, signed off and shipped</span></div>
+      <div><b>2,800+</b><span>learner screens across those lessons</span></div>
+      <div><b>40</b><span>different interaction types in live use</span></div>
+      <div><b>224</b><span>branching decisions, each with its consequence shown in video and images</span></div>
+      <div><b>650</b><span>screens of security and safety lessons already shipped</span></div>
+      <div><b>280+</b><span>video scenes with one consistent animated cast</span></div>
+      <div><b>0</b><span>typing needed to finish a lesson. Tap only, drag never required, mobile and user friendly</span></div>
+    </div>
+    <p class="src-note">Figures counted from our live course files, November 2026.</p>
+  </div>
+</section>
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Why choose JAM Training</p>
+      <h2>Six reasons, each with proof.</h2>
+      <p class="lede">We don't ask you to take our word for it. Each reason has a link: tap it to see the real lessons, try the interactions, or check how we work.</p>
+    </div>
+    <div class="why">
+      <article><span class="n">01 · PROVEN AT SCALE</span><h3>We've done this, at size</h3><p>A full programme for one of the biggest tournaments in the region, delivered in waves to a first-time workforce, on time for their LMS.</p><div class="proof"><span><b>10,000+</b> learners · 47 lessons</span><a href="#case">Case study →</a></div></article>
+      <article><span class="n">02 · SAFETY TOPICS SHIPPED</span><h3>Safety lessons already live</h3><p>Suspicious items, gate supervision, ticket checks, evacuation, radio reporting. Every fact came from our client's procedures and was signed off by their experts.</p><div class="proof"><span><b>650</b> security &amp; safety screens shipped</span><a href="#proof">See screens →</a></div></article>
+      <article><span class="n">03 · PRACTICE, NOT SLIDES</span><h3>Officers decide, then learn</h3><p>Every lesson opens on a real moment from a shift. Learners choose, see the consequence, and practise until right. No click-next slideshows.</p><div class="proof"><span><b>40</b> interaction types live · <b>224</b> decisions</span><a href="#lab">Try them →</a></div></article>
+      <article><span class="n">04 · BUILT FOR THE FRONTLINE</span><h3>Made for the phone in their pocket</h3><p>Lessons under 15 minutes, tap only, plain language, voice-over on teaching screens, offline job aids. Designed for low literacy and noisy places.</p><div class="proof"><span><b>0</b> typing · WCAG 2.2 AA</span><a href="#access">Accessibility →</a></div></article>
+      <article><span class="n">05 · PROOF OF READINESS</span><h3>You know who has passed</h3><p>Completion, scores and every safety item report to your LMS, ready to combine with your licence and practical records. Lessons map to your licensing standards, so an auditor can trace any requirement.</p><div class="proof"><span><b>Passed</b> by venue and role</span><a href="#ops">Reporting →</a></div></article>
+      <article><span class="n">06 · FAST, CONTROLLED DELIVERY</span><h3>Our own engine, our own process</h3><p>We build on our own lesson engine, so there's no tool licence to buy and no waiting on a vendor. Gated sign-off means nothing ships without your approval.</p><div class="proof"><span><b>Lessons in waves</b>, each signed off by you</span><a href="#delivery">Delivery plan →</a></div></article>
+    </div>
+  </div>
+</section>
+<!-- YOURS -->
+<section id="yours">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Who brings what</p>
+      <h2>Your content. Our learning design.</h2>
+      <p class="lede">We are learning designers, and we know learners. Our expert team of learning designers, writers, media producers and developers turns your procedures into short, practical lessons that frontline staff finish and remember. Every fact comes from your documents and your experts, and the content is yours to own.</p>
+    </div>
+    <div class="summary-box" style="margin-top:0">
+      <div><h3>You bring</h3><ul><li>Your procedures, policies and standards</li><li>A security lead who signs off every script</li><li>Your pass designs, venue plans, scanner images</li><li>Pilot learners and LMS access</li></ul></div>
+      <div><h3>We bring</h3><ul><li>Learning design: objectives, structure, assessment</li><li>The right interaction for each topic, from 40 types in live use</li><li>Plain-language writing from your documents</li><li>Media, build, accessibility, testing, LMS packages</li></ul></div>
+    </div>
+    <p class="src-note">The sample text in the demos on this page is there only to show how each interaction works. It is not advice; your procedures replace it.</p>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Proof · real screens from shipped lessons</p>
+      <h2>This is what your officers will use.</h2>
+      <p class="lede">A good lesson isn't all interaction. Each one moves learners through the same sequence, and the quieter screens (the worked example, the rule, the close) do as much of the learning as the activities. Below, real screens from one shipped lesson, in order. Tap the numbers on each screen to see why it is designed that way. The content belongs to that client; your course uses yours.</p>
+    </div>
+    <ol class="journey" aria-label="The learning sequence: choose a step to see its screens"><li><button type="button" class="jstep" data-stage="1"><span class="dot">1</span><span class="lab">Decide</span><span class="sub">Interactive</span></button></li><li><button type="button" class="jstep" data-stage="2"><span class="dot">2</span><span class="lab">Watch</span><span class="sub">Worked example</span></button></li><li><button type="button" class="jstep" data-stage="3"><span class="dot">3</span><span class="lab">Learn</span><span class="sub">The rule</span></button></li><li><button type="button" class="jstep" data-stage="4"><span class="dot">4</span><span class="lab">Practise</span><span class="sub">Interactive</span></button></li><li><button type="button" class="jstep" data-stage="5"><span class="dot">5</span><span class="lab">Apply</span><span class="sub">Interactive</span></button></li><li><button type="button" class="jstep" data-stage="6"><span class="dot">6</span><span class="lab">Close</span><span class="sub">Takeaway</span></button></li></ol>
+    <div class="gal"><button type="button" class="navbtn prev" aria-label="Previous screen">‹</button><button type="button" class="navbtn next" aria-label="Next screen">›</button>
+    <div class="shots" tabindex="0" aria-label="Screenshots from shipped lessons, scroll sideways">
+      <figure class="shot" data-shot="branch" data-stage="1"><div class="ph"><img src="shots/branch.jpg" alt="Lesson screen: a picture of stadium seating with a backpack under a seat. Noura spots it and nobody is near. What would you do? Three options." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage i">Interactive</span><small>1 · Decide · Suspicious items · opening scenario</small><b>Decide first</b><span>The lesson opens on a bag under a seat. The learner commits to an answer before any teaching, and sees it again at the end.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="watch-video" data-stage="2"><div class="ph"><img src="shots/watch-video.jpg" alt="Lesson screen: Use HOT. Watch what each letter asks. A short video showing a large letter H on a stadium wall." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage n">Not interactive · essential</span><small>2 · Watch · worked example</small><b>See it done</b><span>A short video shows the method before anyone practises it. No questions here: watching an expert first is what makes the practice work.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="teach-rule" data-stage="3"><div class="ph"><img src="shots/teach-rule.jpg" alt="Lesson screen: Unattended or suspicious? Objective line, a stadium picture, and two short lines with icons: most unattended items are lost property; people forget things all the time." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage n">Not interactive · essential</span><small>3 · Learn the rule</small><b>Short, plain, voiced</b><span>The rule in two or three short lines with icons and a matching picture, read aloud by voice-over. Nothing to tap, but without it the practice has nothing to build on.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="hot-sort" data-stage="4"><div class="ph"><img src="shots/hot-sort.jpg" alt="Lesson screen: Lost property or suspicious item? Ten items found around the stadium. A suitcase left by an exit gate before kick-off, with three choices." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage i">Interactive</span><small>4 · Practise · Suspicious items · HOT practice</small><b>Ten real cases</b><span>Ten items around the stadium, each judged with HOT: lost property, suspicious, or a hazard. No clock.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="order" data-stage="4"><div class="ph"><img src="shots/order.jpg" alt="Lesson screen: Put the response steps in order. Tap the step that comes next. Steps include don't touch, move 15 m away, radio your supervisor, follow instructions." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage i">Interactive</span><small>4 · Practise · Suspicious items · response sequence</small><b>Get the order right</b><span>The response steps, tapped in order: don't touch, move back, report, follow instructions. The steps and distances come from that client's own procedure.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="sort" data-stage="4"><div class="ph"><img src="shots/sort.jpg" alt="Lesson screen: My job or not my job? One card at a time. Card: Set the cordon distance. Buttons: My job, Not my job." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage i">Interactive</span><small>4 · Practise · Suspicious items · role check</small><b>Know the limits</b><span>One card at a time: is this your job? Officers learn where their role ends and whom to call.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="radio-build" data-stage="4"><div class="ph"><img src="shots/radio-build.jpg" alt="Lesson screen: Build Noura's call. Tap the best piece for each part: call sign, item of interest, where. Good and poor phrases side by side." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage i">Interactive</span><small>4 · Practise · Suspicious items · radio report</small><b>Build the call</b><span>Officers assemble a calm, clear report from good and poor phrases: call sign, item, where, what.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="markmoment" data-stage="5"><div class="ph"><img src="shots/markmoment.jpg" alt="Lesson screen: Mark the moment. Scene 2, failed scan. Video of a steward in a hi-vis vest at a scanner with captions, and a Mark button." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage i">Interactive</span><small>5 · Apply · video · Ticket checks · mark the moment</small><b>Spot the mistake</b><span>Learners watch a scanner scene and tap Mark when the steward crosses a red line. Captions on, objective shown.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="audio-drill" data-stage="5"><div class="ph"><img src="shots/audio-drill.jpg" alt="Lesson screen: Signals and code-word drill. Eight radio and PA messages. Listen, then choose what to do." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage i">Interactive</span><small>5 · Apply · audio · Evacuation · code-word drill</small><b>Listen, then act</b><span>Eight radio and PA messages, each with a decision. The choices unlock only after the learner has listened.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="where-stand" data-stage="5"><div class="ph"><img src="shots/where-stand.jpg" alt="Lesson screen: Where to stand. Evacuation, you are assigned to vomitory C2. A photo of a concourse and stairs to tap on." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage i">Interactive</span><small>5 · Apply · venue · Evacuation · where to stand</small><b>Know your post</b><span>Four moments on real-looking venue pictures: tap where you stand during an evacuation. Describe-image button for screen readers.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+      <figure class="shot" data-shot="section-close" data-stage="6"><div class="ph"><img src="shots/section-close.jpg" alt="Lesson screen: section complete. A large tick, 1 of 8 done, the takeaway: if it is hidden, obviously suspicious, or not typical, treat it as suspicious. Progress dashes." loading="lazy" width="468" height="1012"></div><figcaption><span class="stage n">Not interactive · essential</span><small>6 · Close</small><b>One thing to remember</b><span>A tick, progress, and the single takeaway in one sentence. A pause to consolidate before the next section, and the line learners carry onto the shift.</span><p class="pin-note" aria-live="polite">Tap a number on the screen to see why.</p></figcaption></figure>
+    </div></div>
+    <p class="scroll-hint">Choose a number above, or use the arrows: they step through each screen, then on to the next stage. <button type="button" class="showall" aria-pressed="false">Show all 11 screens</button></p>
+  </div>
+</section>
+<!-- LOOK -->
+<section id="look">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Your look · the interface adapts to you</p>
+      <h2>Same lesson. Your brand, your style.</h2>
+      <p class="lede">The look and feel isn't fixed. Colours, fonts, shapes, layout and accessibility settings are set per client in our engine, so one lesson can carry your brand without being rebuilt. Pick a preset, or customise colours, fonts, corners and text size yourself, and watch the live lesson change.</p>
+    </div>
+    <div class="skin-wrap">
+      <div class="phone" id="skinPhone" data-skin="jam"><div class="scr" id="skinScr"></div></div>
+      <div>
+        <div class="skins" role="group" aria-label="Preset styles">
+          <button type="button" data-preset="vietnam" aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#C8102E 50%,#C8960C 50%)"></span>Vietnam red &amp; gold</button>
+          <button type="button" data-preset="jam" aria-pressed="false"><span class="sw" style="background:#653BB8"></span>JAM Training</button>
+          <button type="button" data-preset="client" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#0B3B66 50%,#E35205 50%)"></span>Navy &amp; orange</button>
+          <button type="button" data-preset="fresh" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#0E6E6E 50%,#F4B400 50%)"></span>Teal &amp; gold</button>
+          <button type="button" data-preset="formal" aria-pressed="false"><span class="sw" style="background:#1F2A44;border-radius:3px"></span>Square, formal</button>
+          <button type="button" data-preset="contrast" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#000 50%,#FFE600 50%)"></span>High contrast</button>
+          <button type="button" data-preset="dark" aria-pressed="false"><span class="sw" style="background:#181E30"></span>Dark mode</button>
+          <button type="button" data-preset="large" aria-pressed="false"><span class="sw" style="background:#fff;display:grid;place-items:center;font:700 13px Arial;color:#402978">A+</span>Larger text</button>
+        </div>
+        <form class="tb" id="tb" onsubmit="return false" aria-label="Customise the interface">
+          <h3>Customise it yourself <span class="checks2" id="tbChecks" aria-live="polite"></span></h3>
+          <div class="tb-grid">
+            <label for="tbPrimary">Brand colour (headings, structure)<span class="row"><input type="color" id="tbPrimary" value="#c8102e"><span class="hex" data-for="tbPrimary">#C8102E</span></span></label>
+            <label for="tbAccent">Button colour (actions)<span class="row"><input type="color" id="tbAccent" value="#c8960c"><span class="hex" data-for="tbAccent">#C8960C</span></span></label>
+            <label for="tbBg">Background<span class="row"><input type="color" id="tbBg" value="#ffffff"><span class="hex" data-for="tbBg">#FFFFFF</span></span></label>
+            <label for="tbHead">Heading font<select id="tbHead"><option value="Arial Narrow">Arial Narrow (JAM)</option><option value="Archivo Narrow">Archivo Narrow</option><option value="Georgia">Georgia</option><option value="Trebuchet MS">Trebuchet MS (JAM)</option><option value="Source Sans 3">Source Sans 3</option><option value="Verdana">Verdana</option><option value="Segoe UI">Segoe UI</option><option value="Tahoma">Tahoma</option><option value="Times New Roman">Times New Roman</option><option value="Courier New">Courier New</option></select></label>
+            <label for="tbBody">Body font<select id="tbBody"><option value="Arial Narrow">Arial Narrow (JAM)</option><option value="Archivo Narrow">Archivo Narrow</option><option value="Georgia">Georgia</option><option value="Trebuchet MS">Trebuchet MS (JAM)</option><option value="Source Sans 3">Source Sans 3</option><option value="Verdana">Verdana</option><option value="Segoe UI">Segoe UI</option><option value="Tahoma">Tahoma</option><option value="Times New Roman">Times New Roman</option><option value="Courier New">Courier New</option></select></label>
+            <label for="tbRadius"><span class="row">Corner style <span class="val" id="tbRadiusV">10 px</span></span><input type="range" id="tbRadius" min="0" max="24" step="1" value="10"></label>
+            <label for="tbSize"><span class="row">Text size <span class="val" id="tbSizeV">100%</span></span><input type="range" id="tbSize" min="90" max="130" step="5" value="100"></label>
+          </div>
+          <p class="skin-note" id="skinNote" aria-live="polite">Vietnam red and gold.</p>
+          <div class="tb-actions"><button type="button" id="tbReset">Reset</button><button type="button" class="solid" id="tbCopy">Copy these settings</button></div>
+          <textarea id="tbOut" hidden readonly aria-label="Theme settings"></textarea>
+        </form>
+        <ul class="adjust">
+          <li><b>Brand</b>Your logo, colours and fonts, set once and applied to every screen.</li>
+          <li><b>Layout</b>A course menu with lesson tiles, or a single guided path from start to finish.</li>
+          <li><b>Shapes and buttons</b>Rounded and friendly, or square and formal; button styles to match your guidelines.</li>
+          <li><b>Progress and rewards</b>Step dots, a progress bar or section stamps; points and badges on or off.</li>
+          <li><b>Characters and media</b>Your own cast of characters, uniforms, venues and photo style.</li>
+          <li><b>Accessibility</b>High contrast, larger text, reduced motion and dark mode, chosen by the learner or set by you.</li>
+          <li><b>Language</b>Further languages, including right-to-left layouts, with a one-tap switch.</li>
+          <li><b>Mechanics</b>The same question as a list, tiles, doors, a swipe deck or speech bubbles.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Interaction lab · eleven of 40</p>
+      <h2>Play them. Then read why we chose them.</h2>
+      <p class="lede">The first nine show security topics: one is from a shipped lesson, eight are interaction concepts. The other two are interaction types from our live lessons. All the text in every demo is sample content to show how the interaction works. Wherever you see a <span class="slot">dashed slot</span>, your own procedure fills it in; in your course every word comes from your documents. All of them work the same way: tap only, retry until right, and feedback that says why.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sample interactions" id="tabs"></div>
+    <div class="lab">
+      <div class="phone"><div class="scr" id="labScr" role="tabpanel" aria-live="off"></div></div>
+      <div class="notes" id="labNotes"></div>
+    </div>
+  </div>
+</section>
+<!-- CURRICULUM -->
+<section id="curriculum">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Interaction ideas · for discussion</p>
+      <h2>How we'd make each topic interactive.</h2>
+      <p class="lede">Your syllabus sets the topics and your procedures supply every fact. These are our ideas for turning typical security topics into practice, with the reason each one works. We agree the final list with you in discovery.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="curr">
+        <thead><tr><th scope="col">No.</th><th scope="col">Topic (example)</th><th scope="col">Interaction idea</th><th scope="col">Why it works</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">Officer topics · examples, confirmed from your syllabus</td></tr>
+          <tr><td>S1</td><td>Role, powers &amp; limits</td><td>Swipe deck: my role or not my role</td><td>Fast judgements on real tasks build a clear sense of where the role ends.</td></tr>
+          <tr><td>S2</td><td>Access control</td><td>Pass check on your real pass design</td><td>Inspecting a realistic pass builds a fixed checking order.</td></tr>
+          <tr><td>S3</td><td>Search &amp; screening</td><td>Clear-or-search on your scanner images</td><td>Perceptual skill comes from many varied examples, most of them clean.</td></tr>
+          <tr><td>S4</td><td>Suspicious items</td><td>Triage cards, then a response-order builder</td><td>Repeated decisions first, then the sequence, with every wrong tap explained.</td></tr>
+          <tr><td>S5</td><td>Conflict &amp; use of force</td><td>Rising-stakes decision story, scored 2 / 1 / 0; mood-meter chat</td><td>Learners feel the consequence safely, and see that doing too little and too much are both wrong. Content from your policy only.</td></tr>
+          <tr><td>S6</td><td>Crowd safety</td><td>Density estimate on top-down views</td><td>Trains the eye that judges a crowd under pressure.</td></tr>
+          <tr><td>S7</td><td>Radio &amp; reporting</td><td>Radio-call builder; report in-or-out</td><td>Ties the structure to the real phrasing officers will use.</td></tr>
+          <tr><td>S8</td><td>Emergencies</td><td>Listening drill on code words; tap where you stand on venue photos</td><td>Acting on sound, and knowing your post, are practised, not read.</td></tr>
+          <tr><td>S9</td><td>Counter-terrorism awareness</td><td>Mark the moment on CCTV-style footage</td><td>Builds attention to behaviour, not just objects, in real time.</td></tr>
+          <tr><td>S10</td><td>Putting it together</td><td>Eight connected decisions across one shift, scored</td><td>Integrates every topic in one story; the final assessment.</td></tr>
+          <tr class="grp"><td colspan="4">Supervisor &amp; control room</td></tr>
+          <tr><td>L1</td><td>Briefing &amp; deployment</td><td>Allocate people to posts</td><td>Planning decisions with instant feedback on each choice.</td></tr>
+          <tr><td>L2</td><td>Leading an incident</td><td>Step-by-step incident walkthrough</td><td>Each step's decision shapes the next, like a real incident.</td></tr>
+          <tr><td>L3</td><td>Control room</td><td>CCTV mark-the-moment plus incident log</td><td>Watching and recording practised together.</td></tr>
+          <tr><td>L4</td><td>Debrief</td><td>Report builder plus a short reflection</td><td>Turns an incident into improvement actions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Delivery plan · how we'll run it</p>
+      <h2>From kick-off to first lessons live, step by step.</h2>
+      <p class="lede">A short discovery, a pilot your learners actually try, then lessons in waves. You sign off at every gate, and you can open a live preview at any time.</p>
+    </div>
+    <ol class="phases">
+      <li><span class="wk">STAGE 1</span><h4>Discover</h4><ul><li>Kick-off workshop</li><li>Roles, risks, standards mapping</li><li>Curriculum and assessment plan</li></ul><p class="you"><b>From you:</b> procedures, a security lead, LMS details</p></li>
+      <li><span class="wk">STAGE 2</span><h4>Pilot</h4><ul><li>One full lesson on your content</li><li>Tested with a group of your officers</li><li>Look, tone and length agreed</li></ul><p class="you"><b>From you:</b> 10–20 pilot learners, feedback</p></li>
+      <li><span class="wk">STAGE 3</span><h4>Build in waves</h4><ul><li>Lessons released in waves</li><li>Script sign-off before production</li><li>Live preview link for each review</li></ul><p class="you"><b>From you:</b> sign-off within agreed days</p></li>
+      <li><span class="wk">EACH WAVE</span><h4>Test &amp; package</h4><ul><li>Automated tests on every screen</li><li>Human click-through, media QA</li><li>LMS package and job aids</li></ul><p class="you"><b>From you:</b> final approval per wave</p></li>
+      <li><span class="wk">GO-LIVE &amp; AFTER</span><h4>Launch &amp; support</h4><ul><li>LMS upload support</li><li>Readiness reporting live</li><li>Evaluation: diagnostic-to-final gain, item analysis, a follow-up supervisor check-in</li><li>Updates when procedures change</li></ul><p class="you"><b>From you:</b> change requests as needed</p></li>
+    </ol>
+    <div class="gov">
+      <div class="rule"><b>Weekly check-in</b><p>One 30-minute call: progress against plan, decisions needed, risks. Short written summary after each call.</p></div>
+      <div class="rule"><b>Gates you control</b><p>Design, script and final build each need your sign-off. Nothing moves to production or your LMS without it.</p></div>
+      <div class="rule"><b>Always visible</b><p>A live preview link for every lesson, so your team can click through on their own phones whenever they like.</p></div>
+    </div>
+  </div>
+</section>
+<!-- DETAIL -->
+<section id="detail">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:12px">
+      <p class="eyebrow">In detail</p>
+      <h2>Everything else you'll want to check.</h2>
+      <p class="lede">Open any section below. Each one stands on its own.</p>
+    </div>
+    <button type="button" class="btn ghost" id="expandAll" aria-expanded="false" style="min-height:44px">Expand all</button>
+  </div>
+</section>
+<section id="compliance" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Compliance at a glance</span><span class="acc-title">Typical requirements, and where we meet them.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">In a full proposal this table follows your requirements one by one. Here are the ones security e-learning projects usually set.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th scope="col">Requirement</th><th scope="col">Our response</th><th scope="col">Evidence on this page</th></tr></thead>
+          <tbody>
+            <tr><td>Mobile-first delivery</td><td>Met. Built for phones first; works on desktop.</td><td><a href="#proof">Proof</a> · <a href="#lab">Try it</a></td></tr>
+            <tr><td>Accessibility</td><td>Met. WCAG 2.2 AA, tested on every screen.</td><td><a href="#access">Accessibility</a></td></tr>
+            <tr><td>LMS compatibility</td><td>Met. SCORM 1.2, SCORM 2004 or xAPI.</td><td><a href="#ops">Reporting</a></td></tr>
+            <tr><td>Assessment and pass mark</td><td>Met. Diagnostic, module quizzes from pools (70%), scored scenario final.</td><td><a href="#curriculum">Programme</a> · <a href="#method">Method</a></td></tr>
+            <tr><td>Completion and results reporting</td><td>Met. Completion, scores and each safety item, by venue and role.</td><td><a href="#ops">Reporting</a></td></tr>
+            <tr><td>Accurate, approved content</td><td>Met. Your procedures only; your security lead signs off every script.</td><td><a href="#quality">Quality</a></td></tr>
+            <tr><td>Mapping to licensing standards</td><td>Proposed: a mapping table delivered in discovery.</td><td><a href="#ops">Reporting</a></td></tr>
+            <tr><td>Delivery timeline</td><td>Agreed with you in discovery: a pilot first, then lessons in waves.</td><td><a href="#delivery">Delivery</a></td></tr>
+            <tr><td>Updates after go-live</td><td>Met. Changes republish as new versions; turnaround agreed in contract.</td><td><a href="#delivery">Delivery</a></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+  </div>
+</section>
+<section id="terms" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Contract basics</span><span class="acc-title">Data, ownership and exit.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="offer2" style="margin-top:0">
+          <div class="rule"><b>Learner data</b><p>The lessons run inside your LMS. Learner records stay there, under your data-protection policy; we don't hold learner data.</p></div>
+          <div class="rule"><b>No lock-in</b><p>Each lesson is a standard, self-contained SCORM or xAPI package.</p></div>
+          <div class="rule"><b>Your content is yours</b><p>The procedures and facts are yours, and so is the course content we write from them. Scripts and media are handed over on request.</p></div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+<section id="case" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Case study · 2026 · client name on request</span><span class="acc-title">10,000 first-time staff, ready for match day.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">JAM Training designed and built the whole crowd-safety and fan-operations e-learning: two pathways, eight stadiums, three host cities in Saudi Arabia, and a workforce that has never worked a tournament before. The ten security and safety lessons below lead; the wider programme sits behind them.</p>
+    <div class="case">
+      <dl>
+        <div><dt>The learners</dt><dd>Mostly 18 to 25, often a first job, no prior event knowledge. Many have low literacy and little schooling. They learn on their own phones, on the bus, between shifts. Desktop must work too.</dd></div>
+        <div><dt>The brief</dt><dd>16 hours of e-learning per pathway, cut into micro-lessons. Named games and scenarios for every module. Diagnostic, module quizzes, a programme final, and one certificate.</dd></div>
+        <div><dt>The constraints</dt><dd>Saudi cultural norms in every picture and clip. Safety-critical content checked against the client's own source documents, never invented. SCORM 1.2 for the client's LMS.</dd></div>
+        <div><dt>What we did</dt><dd>Built our own lesson engine so 40 interaction types share one look, and one accessibility standard. Wrote, voiced, illustrated and tested each lesson, then shipped it as a SCORM package after client sign-off.</dd></div>
+        <div><dt>Results</dt><dd>More than 10,000 learners. 47 lessons and 2,800+ screens shipped in waves, each signed off by the client and packaged for the LMS.</dd></div>
+        <div><dt>Security content</dt><dd>Suspicious items and the 4Cs, emergency and threat response, evacuation, search-lane and gate interface, ticket checks, conflict and de-escalation, safeguarding and lost children, radio reporting.</dd></div>
+      </dl>
+      <div class="paths">
+        <article class="path">
+          <h3>Security &amp; safety lessons already shipped <small>10 lessons · 650 screens · SCORM delivered, Oct–Nov 2026</small></h3>
+          <ul class="mods" style="margin-top:12px">
+            <li>Suspicious items &amp; security alerts: the 4Cs</li><li>Suspicious items &amp; hazard response</li><li>Supervising the gate: tickets, refusals, prohibited items</li><li>Ticket checks &amp; scanning</li><li>Leading evacuation &amp; invacuation</li><li>Evacuation signals &amp; opening exit gates</li><li>Radio, escalation &amp; reporting</li><li>Communicating with your team and Control</li><li>Supporting staff in conflict</li><li>Medical incidents, lost children &amp; vulnerable people</li>
+          </ul>
+          <p style="margin-top:10px;color:var(--muted);font-size:.9rem">For licensed officers we keep the same structure and interactions and rewrite the content around their powers and duties: searching, refusing entry, retaining items, and use of force within the law. Each lesson was written from the client's own procedures, signed off by the client, QA-tested on every screen and packaged for the LMS.</p>
+        </article>
+        <details class="morepaths"><summary>Also in the programme: the frontline crowd-safety and supervisor pathways</summary><div class="paths" style="margin-top:12px">
+        <article class="path">
+          <h3>Frontline crowd-safety pathway <small>MK0–MK10 · 16 h e-learning</small></h3>
+          <p style="margin-top:8px;color:var(--muted);font-size:.93rem">From first day to match day: role and authority, hospitality, wayfinding, accessibility, crowd safety, ingress and egress, conflict, emergencies.</p>
+          <ul class="mods">
+            <li>Role &amp; authority</li><li>Code of conduct</li><li>Customer service &amp; wayfinding</li><li>Crowd psychology</li><li>Ingress &amp; queues</li><li>Egress: stop &amp; hold</li><li>Suspicious items</li><li>Evacuation</li><li>Medical &amp; CPR</li><li>Assisting disabled fans</li><li>Lost persons &amp; safeguarding</li>
+          </ul>
+          <div class="levels" aria-label="Frontline levels"><span>Trainee</span><span>Squad member</span><span>Starter</span><span>Match ready</span></div>
+        </article>
+        <article class="path">
+          <h3>Supervisor pathway <small>SV0–SV10 · 16 h e-learning</small></h3>
+          <p style="margin-top:8px;color:var(--muted);font-size:.93rem">For marshals promoted to lead a team. Builds on the marshal lessons and never re-teaches them.</p>
+          <ul class="mods">
+            <li>Who's who: command chain</li><li>Pre-event briefing</li><li>Crowd density &amp; flow (DIM-ICE)</li><li>Assessing your zone</li><li>Gates-open redeployment</li><li>Routine vs non-routine</li><li>Leading an evacuation</li><li>Communicating with control</li><li>Post-event debrief</li>
+          </ul>
+          <div class="levels" aria-label="Supervisor levels"><span>Vice-captain</span><span>Captain</span></div>
+        </article>
+        </div></details>
+      </div>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="ops" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">For your operations team · what you get</span><span class="acc-title">Know who has passed, by venue and role.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">Training only matters if you can prove it on the day. Every lesson reports to your LMS, so your managers see who has passed, who hasn't, and which safety items people get wrong. The e-learning covers the knowledge part of clearance; your licence checks and practical sign-off sit beside it in the same report.</p>
+    <div class="dash" role="figure" aria-label="Example reporting dashboard with sample data">
+      <div class="dash-top"><b>Deployment readiness · Venue North</b><span class="concept">Example view · sample data</span></div>
+      <div class="kpis">
+        <div><b>412</b><span>officers assigned</span></div>
+        <div><b>368</b><span>cleared to deploy (all three columns)</span></div>
+        <div><b>44</b><span>not yet cleared</span></div>
+        <div><b>3</b><span>safety items most often answered wrong</span></div>
+      </div>
+      <div class="tbl-wrap" style="border:0;border-radius:0">
+        <table class="roster">
+          <thead><tr><th scope="col">Team</th><th scope="col">E-learning</th><th scope="col">Final assessment</th><th scope="col">Licence &amp; practical<br><small style="text-transform:none;letter-spacing:0">from your records</small></th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Search lanes, Gates 1–4</td><td><div class="bar" role="img" aria-label="96% complete"><i style="width:96%"></i></div></td><td>58 of 60 passed</td><td>60 of 60</td><td><span class="st no">2 to finish</span></td></tr>
+            <tr><td>Access control, pitch side</td><td><div class="bar" role="img" aria-label="88% complete"><i style="width:88%"></i></div></td><td>21 of 24 passed</td><td>24 of 24</td><td><span class="st no">3 to finish</span></td></tr>
+            <tr><td>Control room &amp; CCTV</td><td><div class="bar" role="img" aria-label="100% complete"><i style="width:100%"></i></div></td><td>12 of 12 passed</td><td>12 of 12</td><td><span class="st ok">✓ Cleared</span></td></tr>
+            <tr><td>Response team</td><td><div class="bar" role="img" aria-label="74% complete"><i style="width:74%"></i></div></td><td>Due 14 Feb</td><td>18 of 20</td><td><span class="st no">Final due</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="src-note">An example view showing the kind of reporting you get. The figures are sample data, not from a live event.</p>
+    <div class="offer2">
+      <div class="rule"><b>Mapped to your standards</b><p>In discovery we map every lesson objective to your national security licensing units, your venue safety guidance and your counter-terrorism awareness requirements. You get the table as a deliverable, so an auditor can trace any requirement to a lesson and a test item.</p>
+        <div class="tbl-wrap" style="margin-top:12px"><table style="min-width:520px;font-size:.82rem"><thead><tr><th scope="col">Requirement</th><th scope="col">Lesson objective</th><th scope="col">Evidence</th></tr></thead><tbody>
+          <tr><td style="font:600 .82rem/1.3 var(--f-body);text-transform:none">Licensing unit · respond to suspicious items</td><td>Decide if an unattended item is suspicious, using HOT</td><td>Quiz items Q4, Q7 · HOT practice</td></tr>
+          <tr><td style="font:600 .82rem/1.3 var(--f-body);text-transform:none">Licensing unit · control access</td><td>Check an accreditation pass and refuse entry correctly</td><td>Quiz item Q11 · pass-check practice</td></tr>
+          <tr><td style="font:600 .82rem/1.3 var(--f-body);text-transform:none">Venue guidance · incident reporting</td><td>Write an incident report with facts only</td><td>Report task · supervisor sign-off</td></tr>
+        </tbody></table></div><p class="cap" style="margin-top:6px">Format example. Unit names follow your own standard.</p></div>
+      <div class="rule"><b>Signed off by your experts</b><p>Every safety fact comes from your own procedures. Your nominated security lead signs off each lesson's content before anything is produced. Nothing is invented.</p></div>
+      <div class="rule"><b>Kept current after go-live</b><p>A procedure change, a new prohibited-items list or a threat-level change goes through the same sign-off and republishes to your LMS as a new version. We agree turnaround times with you in the contract, with urgent safety changes first in line. On the tournament programme we routinely turned a round of review comments into a new signed release within days.</p></div>
+      <div class="rule"><b>The right media for each skill</b><p>Animated scenes with one consistent cast for situations and decisions; your own photos, plans or scanner images where the detail matters.</p></div>
+      <div class="rule"><b>An audit trail for every officer</b><p>SCORM or xAPI records: completion, score, attempts, time, and each safety item answered. Exportable for your licensing body, insurer or event safety officer.</p></div>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="method" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Method · one loop, every lesson</span><span class="acc-title">They decide first. Then we teach.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">Adults learn fastest when the problem comes before the rule. Every section of every lesson opens cold on a real moment from a shift and runs the same five steps, so learners always know where they are.</p>
+    <ol class="loop">
+      <li><h4>Decide</h4><p>A scenario from the shift. "A fan without a ticket is getting louder at Gate 7." No lecture first.</p></li>
+      <li><h4>See what happens</h4><p>The consequence, shown plainly: a clear badge over the scene. Bad choices are safe to make here.</p></li>
+      <li><h4>Learn the rule</h4><p>At most three short lines per screen, with a voice reading them aloud. One task per screen.</p></li>
+      <li><h4>Practise</h4><p>Retry until right. Every wrong option explains why and is then ruled out. "Nearly" gets its own tier.</p></li>
+      <li><h4>Close</h4><p>A stamp, a takeaway, and a printable job aid with at most seven steps that works offline on match day.</p></li>
+    </ol>
+    <div class="rules">
+      <div class="rule"><b>"This isn't a test"</b><p>Practice answers are private and never scored. People take risks with choices when it is safe to be wrong.</p></div>
+      <div class="rule"><b>Watch, then do</b><p>A short worked example (clip or picture sequence) before every new skill. Demonstration comes before practice.</p></div>
+      <div class="rule"><b>Practice, then proof</b><p>Practice is private and unscored. Each module then ends with a scored quiz drawn from a pool three times its size (70% to pass), and the programme ends with a scored scenario final.</p></div>
+      <div class="rule"><b>Points never for speed</b><p>XP rewards finishing and getting it right first time on safety items. Timers always offer "+15 s, need more time".</p></div>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="choice" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Options for you · same content, four mechanics</span><span class="acc-title">You choose how it plays.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">The content is written once. How the learner meets it is a setting. That lets us match the mechanic to the audience, keep a long programme varied, and change direction after a pilot without rewriting the lesson.</p>
+    <div class="mech">
+      <div>
+        <div class="seg" role="group" aria-label="Mechanic" id="seg">
+          <button aria-pressed="true" data-m="list">List</button><button aria-pressed="false" data-m="tiles">Tiles</button><button aria-pressed="false" data-m="doors">Doors</button><button aria-pressed="false" data-m="chat">Speech</button>
+        </div>
+        <div class="phone" style="margin-top:18px"><div class="scr" id="mechScr"></div></div>
+      </div>
+      <div class="whypick">
+        <div class="row"><b>List</b><p>Fastest to read and the most accessible. Our default for longer options and for screen-reader users.</p></div>
+        <div class="row"><b>Tiles</b><p>An icon on every option. Best for low-literacy audiences: the picture carries meaning before the words do.</p></div>
+        <div class="row"><b>Doors</b><p>Three closed doors, one choice. Adds a moment of tension to a branching story. Never more than three options.</p></div>
+        <div class="row"><b>Speech</b><p>Every option is something you would say out loud. Ideal for hospitality and conflict lessons, where the words are the skill.</p></div>
+        <div class="row"><b>Also</b><p>Sorts play as buckets, a swipe deck, a conveyor belt or stamps. Ordering plays as a list, a stack or a path. True/false plays as a card, a stamp or thumbs.</p></div>
+      </div>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="principles" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Adult learning principles · from theory to a screen</span><span class="acc-title">Every principle maps to a feature you can point at.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">We don't list theory for its own sake. Each row below is a design decision that is built into the engine, so every lesson gets it by default.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th scope="col">Principle</th><th scope="col">What it means for an officer</th><th scope="col">How the course does it</th></tr></thead>
+        <tbody>
+          <tr><td>Relevance<small>Knowles: adults need to know why</small></td><td>"Will this help me at Gate 7 on Saturday?"</td><td>Every topic opens on a shift moment and names its objective in one quiet line. No history lessons, no org charts without a job attached.</td></tr>
+          <tr><td>Problem-centred<small>Merrill: First Principles of Instruction</small></td><td>Learn by solving the problem you'll actually face.</td><td>Consequence-first loop: activate, demonstrate, apply, integrate. Branching scenarios, an 8-decision match-day story, a 10-decision supervisor final.</td></tr>
+          <tr><td>Experience<small>Kolb: concrete experience, reflection</small></td><td>Learners bring their own instincts; some are wrong.</td><td>Confidence check after the first pick ("How sure are you?") surfaces over-confidence. Earlier choices are recalled at the section close with a tick or cross.</td></tr>
+          <tr><td>Self-direction<small>Learner autonomy</small></td><td>"Let me go at my own pace and come back later."</td><td>Free navigation between sections, Back always works, resume where you stopped, any lesson under 15 minutes. Job aids to keep.</td></tr>
+          <tr><td>Cognitive load<small>Sweller; Mayer's multimedia principles</small></td><td>New staff, small screens, noisy places.</td><td>One task per screen, at most three lines, voice-over of every teaching line, captions on by default, pictures that match the words, no decoration.</td></tr>
+          <tr><td>Retrieval &amp; spacing<small>Testing effect; spaced practice</small></td><td>Remember it three weeks later, on match day.</td><td>Warm-up questions from earlier modules ("Not scored. Just try."), quiz pools three times the quiz size, randomised, with a review list that points back to the lesson and job aid.</td></tr>
+          <tr><td>Motivation<small>Keller's ARCS; self-determination theory</small></td><td>Keep a first-job audience coming back.</td><td>Levels from Trainee to Match Ready, one badge per module, a city league by deployment city (names only with consent), streaks. Points never for speed.</td></tr>
+          <tr><td>Transfer<small>Practice to the job</small></td><td>The e-learning must hold up in the stadium.</td><td>Scenario practice on real shift moments, offline job aids, and a scored scenario final.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="access" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Accessibility &amp; inclusion · WCAG 2.2 AA, plus selected AAA</span><span class="acc-title">Built for every learner.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">Accessibility is a rule set the engine enforces and an automated test checks on every screen before a lesson can ship.</p>
+    <div class="a11y">
+      <ul class="checks">
+        <li><code>1.4.1</code><div><b>Colour is never the only signal</b><span>Answer buttons stay white with a brand frame, even after a pick. Right and wrong are shown with a tick, a cross and words, never only green or red. Works for colour-blind learners.</span></div></li>
+        <li><code>2.5.8 · 2.5.5</code><div><b>Touch targets 44 px or more</b><span>Beyond the 24 px AA minimum: we build to the 44 px AAA size. Hotspots get an invisible halo. Drag is never required (2.5.7): every sort is tap card, tap column.</span></div></li>
+        <li><code>1.2.2</code><div><b>Captions on by default</b><span>Every course clip has captions, on by default. Every voiced line has a "Show the words" option for learners who can't listen. The opening film on this page is captioned too.</span></div></li>
+        <li><code>2.1.1 · 2.4.7 · 4.1.3</code><div><b>Full keyboard and screen reader use</b><span>Visible focus rings, Tab, Enter, Esc. Focus moves to the next control after every answer, and feedback is announced through one steady live region. Maps and plans have a list view.</span></div></li>
+        <li><code>2.2.1</code><div><b>Timing you can change</b><span>Every timer offers +15 seconds, as often as needed. Nothing is scored on speed.</span></div></li>
+        <li><code>1.4.10 · 1.4.4</code><div><b>Text always fits</b><span>Boxes grow, fonts never shrink, nothing scrolls sideways at 320 px. A translation is never cut to fit a layout. Our test fails any clipped word.</span></div></li>
+        <li><code>2.3.3 AAA</code><div><b>Reduced motion respected</b><span>With the system setting on, animations stop and video gets manual controls.</span></div></li>
+        <li><code>Plain</code><div><b>Low-literacy writing</b><span>Short sentences, everyday words, icons on options, voice-over on every teaching screen. If it sounds like a policy document, we rewrite it.</span></div></li>
+        <li><code>Culture</code><div><b>Respectful media</b><span>Modest dress, gender-sensitive interaction, the local workforce on screen, no lettering in generated pictures. Every clip is checked for cultural fit before it goes in.</span></div></li>
+      </ul>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="quality" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Quality · two tracks, never mixed</span><span class="acc-title">Nothing is built until the words are signed off.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">Content and production run as two separate tracks. Production reads only the approved release, so a late script change can never slip into a finished package unseen.</p>
+    <div class="tracks">
+      <div class="track"><b>Content</b>
+        <ol class="steps">
+          <li><code>A0</code>Brief &amp; sources received</li><li><code>A1</code>Design: objectives, mechanics, storyboard</li><li><code>A2</code>Script &amp; voice-over</li><li class="gate"><code>A3</code>Client sign-off → approved release</li>
+        </ol>
+      </div>
+      <div class="track"><b>Production</b>
+        <ol class="steps">
+          <li><code>P1</code>Media: pictures, clips, voice</li><li><code>P2</code>Build in the lesson engine</li><li><code>P3</code>QA: automated test + human click-through</li><li class="gate"><code>P4</code>SCORM package for your LMS</li>
+        </ol>
+      </div>
+      <p class="gate-note">Highlighted steps are gates: the next step cannot start until they pass. If anything changes after a gate closes, the system marks the later steps out of date until they are re-checked.</p>
+    </div>
+    <div class="rules qa">
+      <div class="rule"><b>Every fact from your sources</b><p>Safety content comes only from the client's own documents. No invented procedures.</p></div>
+      <div class="rule"><b>Human click-through</b><p>Before packaging, a person plays every lesson end to end on a phone and signs it off.</p></div>
+      <div class="rule"><b>Automated screen test</b><p>Every screen: clipped text, missing alt text, broken media, reachability.</p></div>
+      <div class="rule"><b>Media QA scorecard</b><p>Each clip scored for accuracy, continuity, culture and quality. Under 15 of 20 is redone.</p></div>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="team" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Your team</span><span class="acc-title">The people who will build your programme.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">The same core team that delivered the tournament programme. Names and CVs on request.</p>
+    <div class="team">
+      <article><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><b>Programme lead</b><p>Your single point of contact. Owns the plan, the budget and the result.</p></article>
+      <article><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg></span><b>Lead learning designer</b><p>Designs the pathways, interactions and assessment. Writes to your learners' reading level.</p></article>
+      <article><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></span><b>Content writer</b><p>Turns your procedures into plain-language scripts and checks every line against your documents.</p></article>
+      <article><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg></span><b>Media producer</b><p>Animated scenes, voice-over, captions and filming, checked for accuracy and culture.</p></article>
+      <article><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><b>Developer</b><p>Builds lessons in our engine and packages them for your LMS.</p></article>
+      <article><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4 10-10"/></svg></span><b>QA &amp; accessibility lead</b><p>Runs the tests and click-throughs, and signs off WCAG before every release.</p></article>
+      <article><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><b>Project manager</b><p>Runs the weekly check-in, tracks sign-offs and keeps the waves on schedule.</p></article>
+      <article><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 7 1 7 5"/></svg></span><b>Your people</b><p>A security lead to sign off content, an LMS contact, and pilot learners. We keep their time short.</p></article>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="risk" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Risks &amp; how we manage them</span><span class="acc-title">What could go wrong, and what we do about it.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+    <div class="tbl-wrap">
+      <table class="risk">
+        <thead><tr><th scope="col">Risk</th><th scope="col">How we manage it</th><th scope="col">Owner</th></tr></thead>
+        <tbody>
+          <tr><td>Procedures are wrong or out of date</td><td>Content comes only from your documents; your security lead signs off every script; changes republish as new versions.</td><td>Both</td></tr>
+          <tr><td>Reviews slow the schedule</td><td>Short, focused reviews on a live preview link; agreed sign-off times; lessons move in waves so one delay doesn't stop the rest.</td><td>Both</td></tr>
+          <tr><td>Officers don't finish the training</td><td>Lessons under 15 minutes on their own phone, resume where they stopped, and readiness reporting so managers can follow up early.</td><td>JAM, with your managers</td></tr>
+          <tr><td>LMS problems at launch</td><td>We test a sample package on your LMS during the pilot, before the first wave ships.</td><td>JAM</td></tr>
+          <tr><td>Training doesn't transfer to the job</td><td>Scenario practice on real shift moments, offline job aids for the shift, and a scored scenario final.</td><td>JAM</td></tr>
+          <tr><td>Accessibility gaps</td><td>WCAG 2.2 AA built into the engine and tested on every screen before release.</td><td>JAM</td></tr>
+        </tbody>
+      </table>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<section id="build" class="acc-sec">
+  <div class="wrap">
+    <details class="acc">
+      <summary><span class="eyebrow">Scope it yourself · a starting sketch</span><span class="acc-title">Pick what you need. We'll scope the rest.</span><span class="acc-icon" aria-hidden="true"></span></summary>
+      <div class="acc-body"><p class="lede" style="margin-bottom:28px">Every option below is something we have already built and shipped. Choose what fits your event and the sketch on the right updates. It is a conversation starter, not a quote.</p>
+    <div class="builder">
+      <form id="bform" onsubmit="return false">
+        <fieldset class="grp"><legend>Who is learning <small>pick any</small></legend><div class="picks" data-g="aud"></div></fieldset>
+        <fieldset class="grp"><legend>Lesson length <small>pick one</small></legend><div class="picks" data-g="len"></div></fieldset>
+        <fieldset class="grp"><legend>Media level <small>pick one</small></legend><div class="picks" data-g="media"></div></fieldset>
+        <fieldset class="grp"><legend>Languages <small>pick any</small></legend><div class="picks" data-g="lang"></div></fieldset>
+        <fieldset class="grp"><legend>Assessment <small>pick any</small></legend><div class="picks" data-g="assess"></div></fieldset>
+        <fieldset class="grp"><legend>Motivation <small>pick any</small></legend><div class="picks" data-g="mot"></div></fieldset>
+        <fieldset class="grp"><legend>Delivery <small>pick any</small></legend><div class="picks" data-g="del"></div></fieldset>
+      </form>
+      <aside class="sheet" aria-live="polite">
+        <div class="meta-row"><span>PROGRAMME SKETCH</span><span id="sDate"></span></div>
+        <h3 id="sTitle">Your programme</h3>
+        <div class="est" id="sEst"></div>
+        <ul id="sList"></ul>
+      </aside>
+    </div>
+  
+      </div>
+    </details>
+  </div>
+</section>
+<!-- CLOSE -->
+<section class="close">
+  <div class="wrap close-grid">
+    <div>
+      <p class="eyebrow" style="color:#D9CCF7">In summary</p>
+      <h2 style="margin-top:12px">Built inside an event company. <span class="tape">Made for the people on shift.</span></h2>
+      <p class="lede" style="margin-top:18px">JAM Training is part of JAM Event Services, so our scenarios come from the client's own procedures and from people who know event operations, and the language is how a supervisor actually talks on the concourse. You get learning designed for the moment it is needed: on a phone, in a queue, before the gates open.</p>
+    </div>
+    <ul class="offer">
+      <li><b>PROVEN</b><span>10,000+ learners and 650 screens of security and safety lessons already shipped.</span></li>
+      <li><b>PRACTICAL</b><span>Officers practise real decisions on their own phone, not slides.</span></li>
+      <li><b>PROVABLE</b><span>You can see who has passed, mapped to your standards.</span></li>
+      <li><b>NEXT</b><span>A discovery call, then a pilot lesson on your content.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+<button type="button" class="totop" id="totop" hidden>↑ Top</button>
+<footer><div class="wrap"><b style="font-family:var(--f-display);color:var(--pitch);letter-spacing:.04em">YOUR EVENT. OUR EXPERTISE.</b><br>JAM Training · JAM Event Services. All demo text is sample content to show how each interaction works, not advice. Your course content comes from your procedures and is yours to own. Client names and brands are shared on request.</div></footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* tiny icon set */
+const I={
+ map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/>',
+ bag:'<path d="M5 8h14l-1 12H6z M9 8V6a3 3 0 016 0v2"/>',
+ cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+ walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3 M8 12l3-4 4 1 2 4 M11 8l-1 5"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ radio:'<rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7l6-4 M9 12h6 M9 16h6"/>',
+ question:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4 M12 17.5v.5"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.5v.5"/>',
+ people:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5 M12 20c0-3 2-5 4-5s6 2 6 5"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ grid:'<rect x="3" y="3" width="18" height="18"/><path d="M12 3v18 M3 12h18"/>',
+ list:'<path d="M8 6h13 M8 12h13 M8 18h13 M3 6h1 M3 12h1 M3 18h1"/>',
+ box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/><path d="M16 5l2-2 M18 6l3-1"/>',
+ pin:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+};
+const ic=(n,cls="ic")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||""}</svg>`;
+const mark=t=>`<span class="mark ${t}" aria-hidden="true">${t==="good"?"✓":t==="bad"?"✕":"!"}</span>`;
+const fbHTML=(t,txt,lbl)=>{const x=SLOT(txt);return `${mark(t)}<span><b>${lbl||(t==="good"?"Right.":t==="bad"?"Not this one.":"Nearly.")}</b> ${x}${x.includes('class="slot"')?'<small class="slotnote">✎ In your course, the dashed chip becomes your exact steps.</small>':""}</span>`;};
+const SLOT=t=>String(t).replace(/\[(your [^\]]+|Your [^\]]+)\]/g,(m,x)=>`<span class="slot" title="Filled in from your procedures">${x}</span>`);
+function shell(scr,{kick,dots=[0,0,0],cur=0,body}){body=SLOT(body);if(body.includes('class="slot"'))body+=`<p class="slotnote">✎ In your course, each dashed chip becomes your exact wording.</p>`;
+  const had=scr.contains(document.activeElement);
+  scr.innerHTML=`<div class="p-bar"><span>${esc(kick)}</span><span class="dots">${dots.map((d,i)=>`<i class="${i<=cur?"on":""}"></i>`).join("")}</span></div><div class="p-body">${body}</div>`;
+  const pb=scr.querySelector(".p-body");
+  if(scr.dataset.obj){const k=pb.querySelector(".kick");if(k)k.insertAdjacentHTML("afterend",`<p class="obj"><b>Objective</b> · ${esc(scr.dataset.obj)}</p>`);}
+  if(scr.dataset.sample==="1"){const k=pb.querySelector(".obj")||pb.querySelector(".kick");const t=`<p class="sample">SAMPLE CONTENT · your procedures replace it</p>`;if(k)k.insertAdjacentHTML("afterend",t);else pb.insertAdjacentHTML("afterbegin",t);}
+  if(had)setTimeout(()=>{const f=pb.querySelector(".go:not(:disabled),.opt:not(:disabled),.chip:not(:disabled),.pf:not(:disabled),.markbtn,.conf button,.hs,button:not(:disabled)");if(f)f.focus({preventScroll:true});},0);
+  return pb;
+}
+function liveFor(scr){
+  const sr=document.createElement("div");sr.className="sr";sr.setAttribute("aria-live","polite");scr.after(sr);let last="";
+  new MutationObserver(()=>{const t=[...scr.querySelectorAll(".fb")].map(x=>x.textContent.trim()).filter(Boolean).pop()||"";if(t&&t!==last){last=t;sr.textContent=t;}}).observe(scr,{childList:true,subtree:true,characterData:true});
+}
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;};
+function breathe(btn){ if(btn){btn.classList.remove("breathe");void btn.offsetWidth;btn.classList.add("breathe");btn.focus({preventScroll:true});} }
+
+/* ---------- 1. SWIPE: My role or not my role ---------- */
+function demoSwipe(scr){
+  const cards=[
+   {t:"Search bags at the entry lane",i:"bag",v:1,why:"Searching at entry is core security work, done the way [your search procedure] sets out."},
+   {t:"Give treatment beyond basic first aid",i:"cross",v:0,why:"Call it in and stay with the person. The medical team treats; you keep the space clear for them."},
+   {t:"Check passes at a restricted door",i:"shield",v:1,why:"Access control is a security task. Check each pass against [your accreditation rules]."},
+   {t:"Decide whether a fan gets a ticket refund",i:"question",v:0,why:"That is for the ticketing team. Point the fan to them and get back to your post."},
+   {t:"Report an unattended item to Control",i:"eye",v:1,why:"Spotting and reporting is your job. Report it the way [your procedure] says."},
+   {t:"Repair a broken turnstile",i:"walk",v:0,why:"Report it to facilities and manage the queue around it. The repair is theirs."}
+  ];
+  let i=0,streak=0,firstTry=true,score=0;
+  function draw(){
+    if(i>=cards.length) return end();
+    const c=cards[i];
+    const b=shell(scr,{kick:"Security · My role",dots:[1,1,0,0],cur:1,body:`
+      <p class="kick">Your role on shift</p>
+      <h3 class="sh">My role or not my role?</h3>
+      <div class="q">Is this <b>your job</b> as a security officer?</div>
+      <p class="howto">Swipe right for My role, left for Not my role. Or tap a button.</p>
+      <div class="deck"><div class="card" tabindex="0" role="group" aria-label="Card ${i+1} of ${cards.length}: ${esc(c.t)}">
+        <span class="hint l" style="color:var(--ink)">NOT MINE</span><span class="hint r" style="color:var(--pitch)">MY ROLE</span>
+        ${ic(c.i)}<p>${esc(c.t)}</p></div></div>
+      <div class="fb"></div>
+      <div class="row2"><button class="opt" data-v="0" style="justify-content:center">← Not my role</button><button class="opt" data-v="1" style="justify-content:center">My role →</button></div>
+      <p class="meta">Card ${i+1} of ${cards.length}${streak>1?` · ${streak} right in a row`:""}</p>`});
+    const card=$(".card",b),fb=$(".fb",b),btns=[...b.querySelectorAll(".opt")];
+    function answer(v){
+      if(btns[v].disabled) return;
+      if(v===c.v){
+        if(firstTry){streak++;score++;}
+        fb.innerHTML=fbHTML("good",c.why);
+        btns.forEach(x=>x.disabled=true);btns[v].classList.add("picked");
+        if(!reduce){card.style.transition="transform .35s, opacity .35s";card.style.transform=`translateX(${v?140:-140}%) rotate(${v?18:-18}deg)`;card.style.opacity="0";}
+        const nx=document.createElement("div");nx.className="actions";nx.innerHTML=`<button class="go">${i===cards.length-1?"Finish":"Next card"}</button>`;
+        b.appendChild(nx);const g=$(".go",nx);g.onclick=()=>{i++;firstTry=true;draw();};breathe(g);
+      }else{
+        firstTry=false;streak=0;
+        fb.innerHTML=fbHTML("bad",c.why+" Try the other side.");
+        btns[v].disabled=true;
+        card.style.transition="transform .2s";card.style.transform="translateX(0)";
+      }
+    }
+    btns.forEach(x=>x.onclick=()=>answer(+x.dataset.v));
+    card.addEventListener("keydown",e=>{if(e.key==="ArrowRight")answer(1);if(e.key==="ArrowLeft")answer(0);});
+    let sx=null,dx=0;
+    card.addEventListener("pointerdown",e=>{sx=e.clientX;dx=0;card.setPointerCapture(e.pointerId);card.style.transition="none";});
+    card.addEventListener("pointermove",e=>{if(sx===null)return;dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/14}deg)`;
+      card.querySelector(".hint.r").style.opacity=Math.max(0,dx/90);card.querySelector(".hint.l").style.opacity=Math.max(0,-dx/90);});
+    const up=()=>{if(sx===null)return;sx=null;card.querySelectorAll(".hint").forEach(h=>h.style.opacity=0);
+      if(Math.abs(dx)>80) answer(dx>0?1:0); else {card.style.transition="transform .2s";card.style.transform="";}};
+    card.addEventListener("pointerup",up);card.addEventListener("pointercancel",up);
+  }
+  function end(){
+    const b=shell(scr,{kick:"Security · My role",dots:[1,1,1,0],cur:2,body:`
+      <div class="bigtick" aria-hidden="true">✓</div>
+      <h3 class="sh" style="text-align:center">Section complete</h3>
+      <div class="stamp">SHIFT LOG · ROLE CHECK<b>${score} of ${cards.length} right first time</b>PRACTICE · NOT SCORED</div>
+      <div class="lead"><b>Takeaway:</b> Know where your job ends and who to call next. [Your role description] sets the exact line.</div>
+      <div class="actions"><button class="go alt">Play again</button></div>`});
+    $(".go",b).onclick=()=>{i=0;score=0;streak=0;draw();};
+  }
+  draw();
+}
+
+/* ---------- 2. BRANCH: Ticketless fan at Gate 7 ---------- */
+function gateScene(){
+  return `<img src="shots/gate-scene.jpg" alt="A frustrated fan in a red shirt gestures at a calm security officer by the stadium gate turnstiles, while a queue of fans watches." style="width:100%;height:100%;object-fit:cover;display:block">`;
+}
+function demoBranch(scr){
+  const opts=[
+   {t:"Stay calm, explain he can't enter without a ticket, and show him where the ticket office is.",tone:"good",h:"He's still annoyed, but he walks to the ticket office.",l:["Calm words and a clear next step give him somewhere to go.","The queue keeps moving and no one else joins in."]},
+   {t:"Tell him firmly to leave or you'll have him removed.",tone:"bad",h:"He gets louder. Two friends step in beside him.",l:["A threat makes him lose face in front of the queue.","Now it's escalating: you need backup, and the gate slows down for everyone."]},
+   {t:"Let him through quietly so the noise stops.",tone:"bad",h:"The noise stops. Three more fans try the same thing.",l:["Letting one person through breaks the rule for the whole gate.","You've also let an unchecked person into the stadium."]},
+   {t:"Say nothing and keep scanning tickets.",tone:"mixed",h:"He keeps shouting. The queue starts to film him.",l:["Ignoring him doesn't escalate it, but it doesn't solve it either.","Acknowledge him, give a next step, and call your supervisor if it grows."]}
+  ];
+  let first=null;
+  function scene(){
+    const b=shell(scr,{kick:"Security · Gate",dots:[1,0,0],cur:0,body:`
+      <p class="kick">Scenario · The ticketless fan</p>
+      <div class="scene">${gateScene()}</div>
+      <div class="lead">A fan without a ticket is getting louder at Gate 7. The queue behind him is watching you.</div>
+      <div class="q">What do you <b>do first</b>?</div>
+      <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b><span>${esc(o.t)}</span></button>`).join("")}</div>`});
+    b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{const k=+x.dataset.k; if(first===null){first=k;confidence(k);} else consequence(k);});
+  }
+  function confidence(k){
+    const b=shell(scr,{kick:"Security · Gate",dots:[1,1,0],cur:1,body:`
+      <p class="kick">Before you see what happens</p>
+      <h3 class="sh">How sure are you?</h3>
+      <div class="lead">You chose: <b>${esc(opts[k].t)}</b></div>
+      <div class="conf">${["Not sure","Fairly sure","Very sure"].map((t,n)=>`<button data-n="${n}">${n+1} · ${t}</button>`).join("")}</div>
+      <p class="howto">Your answer is private. It helps you notice when a gut feeling is wrong.</p>`});
+    b.querySelectorAll(".conf button").forEach(x=>x.onclick=()=>consequence(k,+x.dataset.n));
+  }
+  function consequence(k,conf){
+    const o=opts[k],t=o.tone,big=t==="good"?"good":t==="bad"?"bad":"mid";
+    const over=(conf===2&&t!=="good")?`<div class="fb">${mark("mid")}<span><b>You were very sure.</b> That's worth noticing. Confident and wrong is the riskiest place to be on a gate.</span></div>`:"";
+    const b=shell(scr,{kick:"Security · Gate",dots:[1,1,1],cur:2,body:`
+      <p class="kick">${mark(big)} ${t==="good"?"Good outcome":t==="bad"?"Bad outcome":"Mixed outcome"}</p>
+      <div class="scene ${t==="bad"?"grey":""}">${gateScene()}<div class="badge"><span class="mark ${big}" style="width:72px;height:72px;font-size:2.2rem">${t==="good"?"✓":t==="bad"?"✕":"!"}</span></div></div>
+      <h3 class="sh">${esc(o.h)}</h3>
+      <div class="lead">${o.l.map(esc).join("<br>")}</div>${over}
+      <div class="actions">${t!=="good"?`<button class="go ${t==="bad"?"":"alt"}" data-a="retry">Try again</button>`:""}${t!=="bad"?`<button class="go" data-a="go">Continue</button>`:""}</div>`});
+    const gg=$('[data-a="go"]',b); if(gg){gg.onclick=()=>rule();}
+    const r=$('[data-a="retry"]',b); if(r) r.onclick=scene;
+    breathe(gg||r);
+  }
+  function rule(){
+    const b=shell(scr,{kick:"Security · Gate",dots:[1,1,1],cur:2,body:`
+      <p class="kick">The rule</p>
+      <h3 class="sh">Acknowledge. Explain. Give a next step.</h3>
+      <p class="howto">Generic good practice. [Your de-escalation guidance] replaces it.</p>
+      <div class="lead">1. Show you've heard: "I can see this is frustrating."<br>2. Explain the rule simply, without blame.<br>3. Point to where they <i>can</i> go.</div>
+      <div class="fb">${mark("good")}<span>If it keeps growing, step back and call your supervisor. You never have to handle it alone.</span></div>
+      <div class="actions"><button class="go alt">Replay scenario</button></div>`});
+    $(".go",b).onclick=()=>{first=null;scene();};
+  }
+  scene();
+}
+
+/* ---------- 3. CHAT with mood meter ---------- */
+function demoChat(scr){
+  const turns=[
+   {fan:"I've queued for 40 minutes and NOW you tell me this gate is closed?!",opts:[
+     {s:"I'm sorry, that's really frustrating after a long wait.",m:+18,r:"...Yeah. It is. So where am I supposed to go?",w:"Naming the feeling first lowers the heat. He feels heard."},
+     {s:"Gate closures aren't my decision, sir.",m:-15,r:"So whose decision is it? Nobody here knows anything!",w:"True, but it sounds like you're passing the blame. He still has no answer."},
+     {s:"Please calm down.",m:-25,r:"Don't tell me to calm down!",w:"Telling an upset person to calm down nearly always makes it worse."}]},
+   {fan:"My kids are with me and kick-off is in 20 minutes.",opts:[
+     {s:"Gate 9 is open and the queue is short. I'll show you the quickest way.",m:+22,r:"OK. Thank you. Which way?",w:"A clear, specific next step. This is what solves the problem."},
+     {s:"You should have come earlier.",m:-25,r:"Are you serious right now?",w:"Blame. Even if it's true, it escalates and helps no one."},
+     {s:"There's a map on the wall over there.",m:-5,r:"I can't even see a map in this crowd.",w:"Not wrong, but it leaves him to work it out alone, with kids, in a crowd."}]},
+   {fan:"Will we still get in before kick-off?",opts:[
+     {s:"If you go now, yes. Follow the signs for Gate 9, two minutes' walk.",m:+15,r:"Right. Come on, kids. Thanks.",w:"Honest, confident, and with a time. He leaves calm."},
+     {s:"Probably. I don't know.",m:-8,r:"Great. Really helpful.",w:"Uncertainty makes people anxious. Give what you do know."},
+     {s:"That depends on the security checks.",m:-10,r:"So I might miss it? Unbelievable.",w:"Accurate, but it adds worry without a next step."}]}
+  ];
+  let mood=30,t=0,log=[];
+  const stateOf=m=>m<28?"Escalated":m<62?"Tense":"Calm";
+  function draw(){
+    const done=t>=turns.length;
+    const order=done?[]:shuffle([0,1,2]);
+    const b=shell(scr,{kick:"Hospitality & conflict",dots:[1,1,0],cur:done?2:1,body:`
+      <p class="kick">Practice chat · Gate closed</p>
+      <div class="mood"><div class="lbl"><span>Fan's mood</span><span class="now">${stateOf(mood)}</span></div>
+        <div class="track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${mood}" aria-valuetext="${stateOf(mood)}" aria-label="Fan's mood"><div class="fill" style="width:${mood}%"></div></div>
+        <div class="lbl"><span>Escalated</span><span>Tense</span><span>Calm</span></div></div>
+      <div class="thread">${log.join("")}${done?"":`<div class="bub fan"><small>Fan</small>${esc(turns[t].fan)}</div>`}</div>
+      ${done?end():`<div class="q">What do you <b>say</b>?</div><div class="opts">${order.map(k=>`<button class="opt" data-k="${k}" style="border-radius:16px 16px 4px 16px">“${esc(turns[t].opts[k].s)}”</button>`).join("")}</div>`}`});
+    const th=$(".thread",b);th.scrollTop=th.scrollHeight;
+    b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{const o=turns[t].opts[+x.dataset.k];
+      const tone=o.m>10?"good":o.m>=-10?"mid":"bad";
+      log.push(`<div class="bub fan"><small>Fan</small>${esc(turns[t].fan)}</div><div class="bub me"><small>You</small>${esc(o.s)}</div><div class="fb" style="font-size:.78rem">${mark(tone)}<span>${esc(o.w)}</span></div><div class="bub fan"><small>Fan</small>${esc(o.r)}</div>`);
+      mood=Math.max(0,Math.min(100,mood+o.m));t++;draw();});
+    const g=$(".go",b);if(g)g.onclick=()=>{mood=30;t=0;log=[];draw();};
+  }
+  function end(){
+    const s=stateOf(mood);
+    const txt=s==="Calm"?["good","He felt heard, got a clear next step, and left for the right gate."]:s==="Tense"?["mid","He's moving, but not happy. Lead with empathy, then give the exact next step."]:["bad","Telling an upset fan to calm down, or blaming them, almost always makes it worse."];
+    return `<div class="fb">${mark(txt[0])}<span><b>${s}.</b> ${txt[1]} <b>The rule:</b> acknowledge, explain, give a next step.</span></div><div class="actions"><button class="go alt">Try different words</button></div>`;
+  }
+  draw();
+}
+/* ---------- 4. ESTIMATE density ---------- */
+function demoEstimate(scr){
+  let rounds=shuffle([{n:4,band:0},{n:14,band:1},{n:26,band:2}]);
+  const bands=[{l:"Under 2 per m²",s:"Light"},{l:"2 to 4 per m²",s:"Busy"},{l:"More than 4 per m²",s:"Very crowded"}];
+  const fbk=[
+   "People have space and walk up to the lane freely. Your plan says what this level means: [your crowd-safety plan].",
+   "People are close and starting to touch. Your plan says when this needs action: [your threshold and action].",
+   "People are packed and can't move on their own. Your plan says who to call and what to do: [your escalation procedure]."];
+  let r=0;
+  function pts(n,seed){
+    let s=seed;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280;};
+    const c=Math.ceil(Math.sqrt(n)),cell=184/c,p=[];
+    const cells=shuffle([...Array(c*c).keys()]).slice(0,n);
+    cells.forEach(k=>{const cx=8+(k%c)*cell+cell/2,cy=8+Math.floor(k/c)*cell+cell/2;p.push([cx+(rnd()-.5)*cell*.45,cy+(rnd()-.5)*cell*.45,rnd()*180]);});
+    return p;
+  }
+  function draw(){
+    if(r>=rounds.length) return end();
+    const R=rounds[r],P=pts(R.n,17+r*31+R.n);
+    const b=shell(scr,{kick:"Security · Entry lanes",dots:[1,1,1],cur:r,body:`
+      <p class="kick">Queue check ${r+1} of ${rounds.length}</p>
+      <h3 class="sh">How crowded is the queue at your search lane?</h3>
+      <div class="sq"><svg viewBox="0 0 200 200" role="img" aria-label="Top view of a marked 2 by 2 metre square in the queue in front of a search lane. ${R.n} people in it.">
+        <rect x="0" y="0" width="200" height="10" fill="var(--pitch)" opacity=".8"/><text x="100" y="8" text-anchor="middle" font-size="7" fill="var(--surface)" font-family="Arial Narrow,Archivo Narrow,Arial,sans-serif">SEARCH LANE ↑</text>
+        <rect x="2" y="12" width="196" height="186" fill="none" stroke="var(--signal)" stroke-width="3" stroke-dasharray="8 5"/>
+        <path d="M100 12v186M2 105h196" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+        ${P.map(q=>`<g transform="translate(${q[0].toFixed(1)} ${(12+q[1]*0.93).toFixed(1)}) rotate(${q[2].toFixed(0)})"><ellipse rx="19" ry="12" fill="var(--dot)" opacity=".8"/><circle r="7" fill="var(--surface)" opacity=".55"/></g>`).join("")}
+        <text x="196" y="196" text-anchor="end" font-size="9" fill="var(--muted)" font-family="Arial Narrow,Archivo Narrow,Arial,sans-serif">2 m × 2 m</text></svg></div>
+      <div class="q">Each shape is one person, seen from above, to scale. About <b>how many per m²</b>?</div>
+      <div class="opts">${bands.map((x,k)=>`<button class="opt" data-k="${k}"><span><b>${x.l}</b><br><small>${x.s}</small></span></button>`).join("")}</div>
+      <div class="fb"></div>`});
+    const fb=$(".fb",b);
+    b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{const k=+x.dataset.k;
+      if(k===R.band){b.querySelectorAll(".opt").forEach(y=>y.disabled=true);x.classList.add("picked");
+        fb.innerHTML=fbHTML("good",`${R.n} people in 4 m². `+fbk[R.band]);
+        const a=document.createElement("div");a.className="actions";a.innerHTML=`<button class="go">${r<rounds.length-1?"Next check":"Finish"}</button>`;b.appendChild(a);
+        const g=$(".go",a);g.onclick=()=>{r++;draw();};breathe(g);}
+      else{x.disabled=true;fb.innerHTML=fbHTML(Math.abs(k-R.band)===1?"mid":"bad","Count the people in one of the four 1 m squares, then check again.");}
+    });
+  }
+  function end(){
+    const b=shell(scr,{kick:"Security · Entry lanes",dots:[1,1,1],cur:2,body:`
+      <div class="bigtick" aria-hidden="true">✓</div>
+      <h3 class="sh" style="text-align:center">You can read a queue</h3>
+      <div class="lead"><b>Takeaway:</b> Split the area into 1 m squares and count one. [Your crowd-safety plan] says what each level means for your lane and when to call it in.</div>
+      <p class="howto">In the full lesson, a second step asks what to do at each level, with the answers taken from your plan: for example slow the flow, open another lane, or call Control.</p>
+      <div class="actions"><button class="go alt">Try again</button></div>`});
+    $(".go",b).onclick=()=>{r=0;rounds=shuffle(rounds);draw();};
+  }
+  draw();
+}
+/* ---------- 5. ORDER: radio call ---------- */
+function demoOrder(scr){
+  const steps=[
+   {t:"Urgency",ex:"“Priority, priority.”",why:"Pressure on a barrier is urgent. Say so first so others clear the channel."},
+   {t:"Who you're calling",ex:"“Control, Control…”",why:"Name who you want, so the right person listens."},
+   {t:"Who you are",ex:"“…this is Gate B, Officer 4.”",why:"They need to know who is speaking before they can act."},
+   {t:"Wait for 'go ahead'",ex:"Control: “Gate B, go ahead.”",why:"Wait until Control answers, or your message may be lost."},
+   {t:"Where you are",ex:"“Gate B, outer queue.”",why:"Location before the problem, so help can start moving while you speak."},
+   {t:"What is happening",ex:"“Crowd pressing on the barrier, about 200 people.”",why:"What you see, short and factual. Numbers help."},
+   {t:"What you're doing and need",ex:"“I'm holding the flow in now. Request two more officers.”",why:"Act locally first, then ask for what you need."},
+   {t:"Over",ex:"“Over.”",why:"Tells everyone the channel is free for the reply."}
+  ];
+  let next=0,misses=0,stepMiss=0,order=shuffle(steps.map((_,k)=>k));
+  function draw(msg){
+    const done=next>=steps.length;
+    const b=shell(scr,{kick:"Officer · Radio",dots:[1,1,0],cur:done?2:1,body:`
+      <p class="kick">Radio relay · build the call</p>
+      <h3 class="sh">Put the radio call in order</h3>
+      <div class="lead">The outer queue at Gate B is pressing on the barrier. Call Control.</div>
+      <p class="howto">A generic example of a radio call. [Your radio protocol] replaces it.</p>
+      <div class="q">Tap the parts <b>in the order they happen</b>.</div>
+      <ol class="call">${steps.slice(0,next).map(s=>`<li><span><b>${esc(s.t)}</b> ${esc(s.ex)}</span></li>`).join("")}</ol>
+      ${done?"":`<div class="chips">${order.map(k=>`<button class="chip" data-k="${k}" ${k<next?"disabled":""}>${esc(steps[k].t)}</button>`).join("")}</div>`}
+      <div class="fb">${msg||""}</div>
+      ${done?`<div class="fb">${mark("good")}<span><b>${misses===0?"Perfect call.":"Call complete."}</b> Urgency, who, who, wait, where, what, action, over. Short calls keep the channel free in an emergency.</span></div><div class="actions"><button class="go alt">Build it again</button></div>`:""}`});
+    b.querySelectorAll(".chip").forEach(x=>x.onclick=()=>{const k=+x.dataset.k;
+      if(k===next){next++;stepMiss=0;draw(next<steps.length?fbHTML("good",steps[k].why):"");}
+      else{misses++;stepMiss++;const hint=stepMiss>=2?`The next part is “${steps[next].t}”.`:`Think: ${steps[next].why}`;draw(fbHTML("mid",`“${steps[k].t}” comes later. ${hint}`,"Not yet."));}});
+    const g=$(".go",b);if(g)g.onclick=()=>{next=0;misses=0;stepMiss=0;order=shuffle(order);draw();};
+  }
+  draw();
+}
+/* ---------- 6. HOTSPOT: concourse hazards ---------- */
+function demoHotspot(scr){
+  const T=[
+   {id:"door",n:"Staff door propped open",x:34,y:46,r:24,a:"An open staff door lets people bypass the search. Close it and report it as [your access-control procedure] says."},
+   {id:"fence",n:"Gap in the perimeter fence",x:163,y:20,r:20,a:"A gap is a way in without a search. Stay nearby and report it as [your perimeter procedure] says."},
+   {id:"bag",n:"Unattended bag by the queue barrier",x:255,y:165,r:20,a:"Don't touch it. Follow [your suspicious-item procedure]."},
+   {id:"bin",n:"Confiscated-items bin left open",x:222,y:96,r:20,a:"Items handed in must stay secure. Lock it and tell your supervisor, as [your procedure] says."}
+  ];
+  const D=[{id:"lane",n:"Search lane 1, set up and staffed",x:108,y:132,r:24},{id:"xray",n:"X-ray scanner switched on",x:160,y:132,r:20}];
+  const areas=shuffle([...T,...D]);
+  let found=new Set(),misses=0,listView=false;
+  const lbl=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" font-size="7.5" fill="var(--muted)" font-family="Arial Narrow,Archivo Narrow,Arial,sans-serif">${t}</text>`;
+  function plan(){
+    return `<svg viewBox="0 0 320 210" role="group" aria-label="Plan of an entry search area with six areas. Four need action.">
+      <rect width="320" height="210" fill="var(--sunk)"/>
+      <rect x="10" y="20" width="300" height="180" fill="var(--surface)"/>
+      ${[10,25,40,55,70,85,100,115,130,145,180,195,210,225,240,255,270,285,300].map(x=>`<line x1="${x}" y1="14" x2="${x}" y2="26" stroke="var(--ink)" stroke-width="1.5"/>`).join("")}
+      <line x1="10" y1="20" x2="148" y2="20" stroke="var(--ink)" stroke-width="2"/><line x1="178" y1="20" x2="310" y2="20" stroke="var(--ink)" stroke-width="2"/>
+      ${lbl(80,11,"PERIMETER FENCE")}
+      <line x1="10" y1="20" x2="10" y2="200" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="8" y="32" width="5" height="26" fill="var(--sunk)"/><path d="M10 33 L38 24" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M30 36 l10 0 l-10 6 z" fill="var(--signal)"/>
+      ${lbl(14,64,"STAFF DOOR","start")}
+      <rect x="88" y="120" width="40" height="22" fill="var(--pitch-soft)" stroke="var(--pitch)"/>${lbl(108,154,"LANE 1")}
+      <rect x="146" y="122" width="28" height="20" fill="var(--scene)" stroke="var(--ink)"/>${lbl(160,154,"X-RAY")}
+      <rect x="186" y="120" width="40" height="22" fill="var(--pitch-soft)" stroke="var(--pitch)"/>${lbl(206,154,"LANE 2")}
+      <circle cx="108" cy="114" r="5" fill="var(--hivis)" stroke="var(--ink)"/>
+      <rect x="212" y="88" width="20" height="16" fill="var(--sunk)" stroke="var(--ink)"/><path d="M212 88 L222 78 L232 88" fill="none" stroke="var(--ink)" stroke-width="1.5"/>${lbl(222,74,"ITEMS BIN")}
+      ${[0,1,2,3].map(k=>`<line x1="${200+k*0}" y1="${172+k*8}" x2="300" y2="${172+k*8}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="${k%2?"0":"0"}"/>`).join("")}
+      ${lbl(280,166,"QUEUE")}
+      ${[0,1,2,3,4,5].map(k=>`<circle cx="${210+k*13}" cy="${180+(k%2)*8}" r="4.5" fill="var(--muted)"/>`).join("")}
+      <rect x="248" y="159" width="14" height="11" rx="2" fill="var(--ink)"/>
+      ${areas.map((t,k)=>`<g class="hs ${found.has(t.id)?"found":""} ${misses>=3&&t.a&&!found.has(t.id)?"pulse":""}" data-id="${t.id}" tabindex="0" role="button" aria-label="${found.has(t.id)?"Found: "+t.n:"Area "+(k+1)}"><circle class="ring" cx="${t.x}" cy="${t.y}" r="${t.r}"/></g>`).join("")}
+    </svg>`;
+  }
+  function draw(msg){
+    const done=found.size===T.length;
+    const b=shell(scr,{kick:"Security · Pre-opening sweep",dots:[1,1,0],cur:done?2:1,body:`
+      <p class="kick">Entry search area · before the gates open</p>
+      <h3 class="sh">Find the four security issues</h3>
+      <div class="q">Tap <b>everything that needs action</b> before you open the lanes.</div>
+      ${listView?`<div class="opts">${areas.map(o=>`<button class="opt" data-id="${o.id}" ${found.has(o.id)?"disabled":""}>${esc(o.n)}</button>`).join("")}</div>`:`<div class="plan">${plan()}</div>`}
+      <button class="linkbtn" data-lv>${listView?"Show the plan":"Use list view (keyboard / screen reader)"}</button>
+      <p class="meta">${found.size} of ${T.length} found</p>
+      <div class="fb">${msg||""}</div>
+      <ol class="found-list">${[...found].map((id,k)=>{const t=T.find(x=>x.id===id);return `<li><b>${k+1}</b><span><strong>${esc(t.n)}.</strong> ${esc(t.a)}</span></li>`}).join("")}</ol>
+      ${done?`<div class="fb">${mark("good")}<span><b>Sweep complete.</b> Doors, fences, unattended items and secure storage: your checklist sets the full list: [your sweep checklist].</span></div><div class="actions"><button class="go alt">Sweep again</button></div>`:""}`});
+    const hit=id=>{if(found.has(id))return;const t=T.find(x=>x.id===id);
+      if(!t){misses++;return draw(fbHTML("mid",D.find(x=>x.id===id).n+" is as it should be.","No action needed."));}
+      found.add(id);draw(fbHTML("good",t.n+".","Found it."));};
+    b.querySelectorAll(".hs").forEach(g=>{g.onclick=e=>{e.stopPropagation();hit(g.dataset.id);};g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hit(g.dataset.id);}};});
+    const svg=$(".plan svg",b);if(svg)svg.addEventListener("click",()=>{misses++;draw(fbHTML("mid",misses>=3?"The remaining issues are now marked with a dashed ring.":"Nothing needs action there. Look for ways in without a search, and anything left unsecured.","Keep looking."));});
+    b.querySelectorAll(".opt[data-id]").forEach(x=>x.onclick=()=>hit(x.dataset.id));
+    $("[data-lv]",b).onclick=()=>{listView=!listView;draw();};
+    const g=$(".go",b);if(g)g.onclick=()=>{found=new Set();misses=0;draw();};
+  }
+  draw();
+}
+/* ---------- S1. HOT triage: suspicious or lost? ---------- */
+function demoHOT(scr){
+  const R=[
+   {i:"bag",s:"A rucksack under seat 14. The fan next to it says it belongs to his friend, who is at the kiosk.",a:0,why:"Typical for now: there's an owner and a normal reason. Ask the neighbour to keep it with them, and keep it in sight yourself. If the friend isn't back within [your time limit], it is no longer Typical: report it."},
+   {i:"bag",s:"A sports bag pushed deep behind a fire hose cabinet, out of sight. No one around claims it.",a:1,why:"Hidden on purpose, in a place bags don't belong. That fails H in HOT. Don't touch it. Start the 4Cs: Confirm, Clear, Communicate, Control."},
+   {i:"phone",s:"A phone left on a café table at half-time. The screen lights up with messages.",a:0,why:"Typical: phones get left behind all the time. Hand it to Lost & Found and log it."},
+   {i:"box",s:"A box taped all over with wires visible at one end, left by the turnstiles.",a:1,why:"Obviously suspicious. Don't go closer to check. Clear people back to [your cordon distance], keep radios away by [your radio distance], and call Control as [your procedure] says."}
+  ];
+  let r=0,first=true,score=0,streak=0;
+  function draw(){
+    if(r>=R.length) return end();
+    const x=R[r];
+    const b=shell(scr,{kick:"Security · Suspicious items",dots:[1,1,1,1],cur:r,body:`
+      <p class="kick">Shipped lesson sample · Round ${r+1} of ${R.length}</p>
+      <h3 class="sh">Lost property, or suspicious?</h3>
+      <div class="lead" style="display:flex;gap:10px;align-items:flex-start">${ic(x.i,"")}<span>${esc(x.s)}</span></div>
+      <div class="q">Run the <b>HOT</b> check: is it Hidden, Obviously suspicious, or not Typical?</div>
+      <p class="howto">If it fails HOT, you start the 4Cs: Confirm (from where you are), Clear, Communicate, Control.</p>
+      <div class="row2"><button class="opt" data-v="0" style="justify-content:center;text-align:center">Not suspicious (Typical)</button><button class="opt" data-v="1" style="justify-content:center;text-align:center">Suspicious: start the 4Cs</button></div>
+      <div class="fb"></div>
+      <p class="meta">${streak>1?streak+" right in a row · ":""}Never scored on speed</p>`});
+    const fb=$(".fb",b),bs=[...b.querySelectorAll(".opt")];
+    bs.forEach(o=>o.onclick=()=>{const v=+o.dataset.v;
+      if(v===x.a){if(first){score++;streak++;}bs.forEach(q=>q.disabled=true);o.classList.add("picked");fb.innerHTML=fbHTML("good",x.why);
+        const a=document.createElement("div");a.className="actions";a.innerHTML=`<button class="go">${r<R.length-1?"Next item":"Finish"}</button>`;b.appendChild(a);const g=$(".go",a);g.onclick=()=>{r++;first=true;draw();};breathe(g);}
+      else{first=false;streak=0;o.disabled=true;fb.innerHTML=fbHTML("bad",x.why);}});
+  }
+  function end(){
+    const b=shell(scr,{kick:"Security · Suspicious items",dots:[1,1,1,1],cur:3,body:`
+      <div class="bigtick" aria-hidden="true">✓</div>
+      <div class="stamp">SEARCH LOG · HOT CHECK<b>${score} of ${R.length} right first time</b>PRACTICE · NOT SCORED · JOB AID UNLOCKED</div>
+      <div class="lead"><b>Job aid, offline:</b> HOT: Hidden? Obviously suspicious? Typical? If it fails HOT: Confirm, Clear, Communicate, Control, with [your distances and steps] filled in from your procedure.</div>
+      <div class="actions"><button class="go alt">Play again</button></div>`});
+    $(".go",b).onclick=()=>{r=0;score=0;streak=0;draw();};
+  }
+  draw();
+}
+
+/* ---------- S2. Accreditation check ---------- */
+function demoPass(scr){
+  const F=[
+   {k:"name",l:"Name",v:"S. AL-HARBI",bad:0},
+   {k:"role",l:"Role",v:"Catering · Kiosk staff",bad:0},
+   {k:"zones",l:"Zones",v:null,bad:1,why:"Zone 4 (pitch side) isn't on this pass. Catering is Zones 1, 2 and 6."},
+   {k:"valid",l:"Valid",v:"12 – 26 Oct",bad:1,why:"Today is 28 Oct. The pass expired two days ago."},
+   {k:"holo",l:"Hologram",v:null,bad:1,why:"The hologram seal is missing. Check every pass against [your pass security features]."},
+   {k:"photo",l:"Photo",v:null,bad:1,why:"The photo shows a man with short hair and a beard. The holder is a woman in her 40s with glasses. Not the same person."}
+  ];
+  const need=F.filter(f=>f.bad).length;let hit=new Set(),msg="";
+  function draw(){
+    const done=hit.size===need;
+    const b=shell(scr,{kick:"Security · Access control",dots:[1,1,0],cur:done?2:1,body:`
+      <p class="kick"><span class="concept">Concept</span> &nbsp;Accreditation check</p>
+      <div class="lead">A <b>woman in her 40s, wearing glasses,</b> wants to enter <b>Zone 4, pitch side</b>, on 28 Oct. Check her pass.</div>
+      <div class="q">Tap <b>every problem</b> on the pass.</div>
+      <div class="pass" role="group" aria-label="Accreditation pass">
+        <div class="pass-top"><span>ACCREDITATION</span><span>No. 048213</span></div>
+        <div class="pass-body">
+          <button class="pf face ${hit.has("photo")?"hit":""}" data-k="photo" ${hit.has("photo")?"disabled":""} aria-label="Photo: a man with short hair and a full beard, no glasses" style="padding:2px"><img src="shots/pass-photo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px;display:block"></button>
+          <div style="display:grid;gap:2px">${F.filter(f=>f.k!=="photo").map(f=>`<button class="pf ${hit.has(f.k)?"hit":""}" data-k="${f.k}" ${hit.has(f.k)?"disabled":""}><small>${f.l}</small>${f.k==="zones"?`<span class="zones" aria-label="Zones 1, 2, 6"><i>1</i><i>2</i><i>6</i></span>`:f.k==="holo"?`<span style="display:inline-block;width:26px;height:18px;border:1.5px dashed var(--muted);border-radius:4px;vertical-align:middle" aria-label="Seal area, empty"></span>`:esc(f.v)}</button>`).join("")}</div>
+        </div>
+      </div>
+      <p class="meta">${hit.size} of ${need} problems found</p>
+      <div class="fb">${msg}</div>
+      ${done?`<div class="fb">${mark("good")}<span><b>Refuse entry and treat it as possible pass misuse.</b> Then follow [your procedure for pass misuse]: what to say, whether to keep the pass, and who to call.</span></div><div class="actions"><button class="go alt">Check another</button></div>`:""}`});
+    b.querySelectorAll(".pf").forEach(x=>x.onclick=()=>{const f=F.find(q=>q.k===x.dataset.k);
+      if(f.bad){hit.add(f.k);msg=fbHTML("good",f.why,"Problem found.");}else{msg=fbHTML("mid",`${f.l} is fine. Check who it belongs to, where it allows, and when.`,"That one's OK.");}
+      draw();});
+    const g=$(".go",b);if(g)g.onclick=()=>{hit=new Set();msg="";draw();};
+  }
+  draw();
+}
+
+/* ---------- S3. CCTV: mark the moment ---------- */
+function demoCCTV(scr){
+  const WIN=[1.3,2.8];let marked=false,described=false;
+  const b=shell(scr,{kick:"Security · CCTV",dots:[1,1,0],cur:1,body:`
+    <p class="kick"><span class="concept">Concept</span> &nbsp;Control room · Mark the moment</p>
+    <h3 class="sh">Watch Camera 04</h3>
+    <div class="q">Press <b>Mark</b> the moment you see something that needs action.</div>
+    <div class="cam"><video src="shots/cctv-04.mp4" poster="shots/cctv-04-poster.jpg" muted playsinline loop preload="auto" aria-label="High-angle camera view of a concourse. A man in a grey jacket puts a dark holdall down against a pillar and walks away without it."></video>
+      <div class="hud"><span class="rec">CAM 04 · CONCOURSE N</span><span class="clk">00:00</span></div></div>
+    <div class="actions" style="margin-top:0"><button class="go alt" data-p>Play</button><button class="markbtn" style="flex:1.4" data-m>MARK</button></div>
+    <div class="fb"></div>
+    <button class="linkbtn" data-desc>Read what happens in the clip instead</button>`});
+  const v=$("video",b),clk=$(".clk",b),fb=$(".fb",b),pb=$("[data-p]",b);
+  v.addEventListener("timeupdate",()=>{clk.textContent="00:0"+Math.floor(v.currentTime);});
+  v.addEventListener("play",()=>pb.textContent="Pause");v.addEventListener("pause",()=>pb.textContent="Play");
+  pb.onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause();};
+  if(!reduce)v.play().catch(()=>{});
+  $("[data-desc]",b).onclick=()=>{fb.innerHTML=`${mark("mid")}<span>People walk across the concourse. At about 0:01 a man in a grey jacket puts a dark holdall down against the pillar, then walks away without it. Press Mark to answer.</span>`;described=true;};
+  $("[data-m]",b).onclick=()=>{
+    if(marked)return;
+    const t=v.currentTime;
+    if((t>=WIN[0]&&t<=WIN[1])||described){
+      marked=true;v.pause();
+      fb.innerHTML=fbHTML("good",`Marked at 00:0${Math.floor(t)}. What did you see?`,"Good eye.");
+      const o=document.createElement("div");o.className="opts";
+      const opts=[["A bag left behind by its owner, who walked away",1,"Right. What happens next comes from [your control-room procedure]: who you tell, what you log, and who you send."],["A fan resting by the pillar",0,"Look again: the man walks off, the bag stays."],["Someone lost in the crowd",0,"No. Watch what stays behind after he leaves."]];
+      o.innerHTML=opts.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x[0])}</button>`).join("");
+      fb.after(o);
+      o.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{const x=opts[+btn.dataset.k];
+        if(x[1]){o.querySelectorAll(".opt").forEach(q=>q.disabled=true);btn.classList.add("picked");fb.innerHTML=fbHTML("good",x[2]);pb.disabled=true;$("[data-m]",b).disabled=true;
+          const e=document.createElement("div");e.innerHTML=`<div class="lead"><b>Takeaway:</b> Watch people, not just objects. Someone walking away from their bag is the moment to act, as [your procedure] says.</div><div class="actions"><button class="go alt" data-again>Watch again</button></div>`;o.after(e);$("[data-again]",e).onclick=()=>demoCCTV(scr);}
+        else{btn.disabled=true;fb.innerHTML=fbHTML("bad",x[2]);}});
+    }else{fb.innerHTML=t<WIN[0]?fbHTML("mid","Nothing needs action yet. Keep watching the man with the bag.","Not yet."):fbHTML("mid","Mark the moment he puts the bag down and walks off. The clip loops.","Too late.");}
+  };
+}
+
+/* ---------- S4. Incident report builder ---------- */
+function demoReport(scr){
+  const L=[
+   {t:"21:42, Gate 3, search lane 2.",in:1,why:"Time and exact place: always first."},
+   {t:"He looked like a troublemaker.",in:0,why:"Opinion, not fact. It can't be checked and weakens the report in any review."},
+   {t:"Male, about 30, blue jacket, black cap, grey rucksack.",in:1,why:"A description someone else can use to find him."},
+   {t:"He refused the bag search. Entry denied; he walked back towards the queue.",in:1,why:"What he did and what you did, as [your refusal procedure] sets out."},
+   {t:"Gate 3 is always the worst gate.",in:0,why:"Not about this incident. Leave it out."},
+   {t:"Lanes 1 to 4 told to watch for him. CCTV camera 12 covers lane 2.",in:1,why:"Stops him trying another lane, and points the reviewer to the footage."},
+   {t:"Witness: searcher A. Nasser, lane 2.",in:1,why:"Someone who can confirm what happened."},
+   {t:"Reported to Control 21:44. Officer J. Khan, badge 0417.",in:1,why:"Who you told, when, and who you are close the record."}
+  ];
+  let i=0,kept=[],answered=false,msg="";
+  function draw(){
+    const done=i>=L.length;
+    const b=shell(scr,{kick:"Security · Reporting",dots:[1,1,0],cur:done?2:1,body:`
+      <p class="kick"><span class="concept">Concept</span> &nbsp;Incident report</p>
+      <h3 class="sh">${done?"Your report":"In the report, or out?"}</h3>
+      ${done?`<div class="report">${kept.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+        <div class="fb">${mark("good")}<span><b>Facts only.</b> When, where, who, what they did, what you did, who saw it, who you told. A report a manager or the police can rely on.</span></div>
+        <div class="actions"><button class="go alt">Write it again</button></div>`:
+      `<div class="q">Line ${i+1} of ${L.length}. Does it <b>belong</b> in the report?</div>
+      <div class="sheetline ${answered&&!L[i].in?"out":""}">${ic("list","")}<span>${esc(L[i].t)}</span></div>
+      <div class="row2"><button class="opt" data-v="0" style="justify-content:center" ${answered?"disabled":""}>Leave it out</button><button class="opt" data-v="1" style="justify-content:center" ${answered?"disabled":""}>Put it in</button></div>
+      <div class="fb">${msg}</div>
+      ${answered?`<div class="actions"><button class="go" data-n>${i<L.length-1?"Next line":"See the report"}</button></div>`:""}
+      ${kept.length?`<div class="report" aria-label="Report so far">${kept.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}`}`});
+    b.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{const v=+o.dataset.v,x=L[i];
+      if(v===x.in){if(x.in)kept.push(x.t);msg=fbHTML("good",x.why);answered=true;draw();}
+      else{o.disabled=true;$(".fb",b).innerHTML=fbHTML("bad",x.why);}});
+    const n=$("[data-n]",b);if(n){n.onclick=()=>{i++;answered=false;msg="";draw();};breathe(n);}
+    const g=$(".go.alt",b);if(g)g.onclick=()=>{i=0;kept=[];answered=false;msg="";draw();};
+  }
+  draw();
+}
+
+/* ---------- S5. X-ray ---------- */
+function demoXray(scr){
+  const R=[
+   {img:"shots/xray-1.jpg",alt:"A briefcase with a large blue rectangle full of circuit detail, a green coiled line and a small blue rectangle.",a:0,why:"Laptop, charger cable and phone. Normal. Clear it and keep the lane moving."},
+   {img:"shots/xray-2.jpg",alt:"A holdall with pale orange folded layers, an orange rounded box, a ring of small dark shapes, and a long dark wedge with a pale handle lying beside the box.",a:1,why:"The long dark wedge with a handle, lying beside the food box, is a blade. Keep the bag under your control, then follow [your procedure for prohibited items]."},
+   {img:"shots/xray-3.jpg",alt:"A rucksack with pale orange folded layers, an upright orange bottle shape, a small dark block with cells, and a ring of small dark shapes.",a:0,why:"Clothes, a sealed drinks bottle (allowed at this venue), a power bank and keys. Nothing to stop. Clear it."},
+   {img:"shots/xray-5.jpg",alt:"A small backpack with two rounded orange and green boxes, a coiled blue line and a small blue rectangle with circuit detail.",a:0,why:"Lunch boxes, a phone and a cable. Normal. Clear it. (Cables can show blue or green, depending on the metal and its thickness.)"},
+   {img:"shots/xray-6.jpg",alt:"A rucksack with a large dark rectangle full of circuit detail, pale orange folded layers and a ring of small dark shapes.",a:0,why:"A laptop, clothes and keys. Normal. Clear it."},
+   {img:"shots/xray-4.jpg",alt:"A shoulder bag with a small rectangle of circuit detail, a ring of small dark shapes, and a long orange tube with dark bands and a green cap.",a:1,why:"A capped tube with dense bands, shaped like a flare. Stop the bag and follow [your prohibited-items list and procedure]."}
+  ];
+  R.forEach(x=>{const i=new Image();i.src=x.img;});
+  let r=0,first=true,score=0;R.splice(0,R.length,...shuffle(R));
+  function draw(){
+    if(r>=R.length) return end();
+    const x=R[r];
+    const b=shell(scr,{kick:"Security · Screening",dots:[1,1,1,1],cur:Math.min(3,r),body:`
+      <p class="kick"><span class="concept">Concept</span> &nbsp;Bag ${r+1} of ${R.length}</p>
+      <h3 class="sh">Clear it, or hand search?</h3>
+      <div class="sq" style="background:#0f1a24;padding:0;overflow:hidden"><img src="${x.img}" alt="X-ray scan: ${esc(x.alt)}" width="900" height="672" style="display:block;width:100%;height:auto"></div>
+      <p class="howto">Illustrative scans. Your course uses your scanner's own images and colour key.</p>
+      <div class="row2"><button class="opt" data-v="0" style="justify-content:center">Clear</button><button class="opt" data-v="1" style="justify-content:center">Hand search</button></div>
+      <div class="fb"></div>
+      <p class="meta">Most bags are clean. Judge each one on its own.</p>`});
+    const fb=$(".fb",b);
+    b.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{const v=+o.dataset.v;
+      if(v===x.a){if(first)score++;b.querySelectorAll(".opt").forEach(q=>q.disabled=true);o.classList.add("picked");fb.innerHTML=fbHTML("good",x.why);
+        const a=document.createElement("div");a.className="actions";a.innerHTML=`<button class="go">${r<R.length-1?"Next bag":"Finish"}</button>`;b.appendChild(a);const g=$(".go",a);g.onclick=()=>{r++;first=true;draw();};breathe(g);}
+      else{first=false;o.disabled=true;fb.innerHTML=fbHTML("bad",x.a?"Look again: something here is shaped like a banned item.":"Nothing here needs a search. Over-searching slows the lane and frustrates fans.");}});
+  }
+  function end(){
+    const b=shell(scr,{kick:"Security · Screening",dots:[1,1,1,1],cur:3,body:`
+      <div class="bigtick" aria-hidden="true">✓</div>
+      <div class="stamp">SCREENING LOG<b>${score} of ${R.length} right first time</b>PRACTICE · NOT SCORED</div>
+      <div class="lead"><b>Takeaway:</b> Read every scan the same way, shape first, then density, using your scanner's colour key. Clear the clean bags quickly. Anything shaped like a banned item, or that you can't see clearly behind dense objects, gets a hand search, and the bag stays under your control.</div>
+      <p class="howto">The delivered course uses your own scanner's images, colour convention and prohibited-items list.</p>
+      <div class="actions"><button class="go alt">Scan again</button></div>`});
+    $(".go",b).onclick=()=>{r=0;score=0;R.splice(0,R.length,...shuffle(R));draw();};
+  }
+  draw();
+}
+
+
+/* ---------- LAB tabs + notes ---------- */
+const LAB=[
+ {k:"hot",sec:1,live:1,name:"HOT triage",tag:"officer",obj:"Decide if an unattended item is suspicious, using HOT.",fn:demoHOT,title:"Lost property, or suspicious?",src:"From a shipped lesson · Suspicious items and security alerts: the 4Cs (SCORM delivered Nov 2026), shortened",
+  why:"Most unattended items are lost property. Officers who treat everything as a threat cause needless evacuations; officers who treat nothing as a threat miss the one that matters. Quick, repeated HOT judgements build the right reflex.",
+  adult:"Problem-centred practice on realistic cases, with the protocol named in the feedback every time. Ends with an offline job aid the officer keeps on their phone.",
+  acc:["Two large buttons, no swipe needed","Scenario text read by screen readers","Never timed, never scored on speed"],
+  opt:"Can run on your own venue photos, add a second step for the 4Cs in order, and report first-time accuracy per item to your LMS."},
+ {k:"pass",sec:1,name:"Accreditation check",tag:"access team",obj:"Check an accreditation pass and refuse entry correctly.",fn:demoPass,title:"Check the pass",src:"Security concept · built on our ticket-check lessons",
+  why:"Access control fails on details: wrong zone, wrong date, a copied pass. Inspecting a realistic pass trains officers to read it in a fixed order, every time.",
+  adult:"Discovery learning. The learner finds the problems, then each one is explained, ending with what to do and say at the gate.",
+  acc:["Every field is a real button, reachable by keyboard","Found problems are framed and labelled, not just coloured","Neutral feedback on fields that are fine"],
+  opt:"Uses your real accreditation design and zone map. Several passes in a row, with rising difficulty, for search and access teams."},
+ {k:"xray",sec:1,name:"X-ray read",tag:"search team",fn:demoXray,obj:"Spot a prohibited item on an X-ray scan.",title:"Clear it, or hand search?",src:"Security concept · uses our live image-choice interaction",
+  why:"Real screening is a clear-or-search call on each bag, and most bags are clean. One bag at a time, with the reason each time, builds the reading order: shape, then density, then colour.",
+  adult:"Repeated, varied practice with immediate expert feedback, which is how perceptual skill is built. Mostly clean bags teach officers not to over-search.",
+  acc:["Every scan has a text alternative describing shapes and colours, never the answer","Two large buttons: Clear or Hand search","Your scanner's colour key, explained in words"],
+  opt:"Runs on images from your own scanners and your venue's prohibited-items list, with more bags, harder images and a final drill, always untimed or with +15 s on offer."},
+ {k:"cctv",sec:1,name:"CCTV mark-the-moment",tag:"control room",obj:"Spot the moment behaviour needs action on CCTV.",fn:demoCCTV,title:"Watch Camera 04",src:"Security concept · uses our live mark-the-moment interaction",
+  why:"Control-room and patrol staff need to notice behaviour, not just objects. Pressing Mark while watching trains attention in real time, then the question checks they understood what they saw.",
+  adult:"Experiential: watch, act, then explain. A miss loops the clip so the learner sees it again rather than being told.",
+  acc:["Pause and play at any time","'Read what happens' text alternative for learners who can't see the clip","Respects reduced motion: starts paused"],
+  opt:"Runs on your own CCTV-style footage or our generated scenes. Several moments per clip; can feed a control-room log exercise."},
+ {k:"report",sec:1,name:"Report builder",tag:"officer",obj:"Write an incident report with facts only.",fn:demoReport,title:"In the report, or out?",src:"Security concept · uses our live report-builder interaction",
+  why:"A weak incident report undoes good security work. Sorting fact from opinion line by line, and seeing the clean report build up, shows what 'facts only' really means.",
+  adult:"Immediate application to a document the officer will actually write. The finished report is a model they can copy.",
+  acc:["Tap only, no typing","The report so far stays on screen","Feedback says why each line belongs or not"],
+  opt:"Matches your own report form and fields. A follow-on step can ask learners to put the lines in order."},
+ {k:"swipe",sec:1,name:"Swipe deck",tag:"officer",obj:"Know where a security officer's role ends.",fn:demoSwipe,title:"My role or not my role?",src:"Security concept · mechanic from a live lesson",
+  why:"New officers can over-reach or hold back. Fast yes/no judgements on real tasks build a clear sense of where their job ends and who to call next.",
+  adult:"Problem-centred and relevant from the first second. Immediate feedback with the reason, not just right or wrong.",
+  acc:["Drag is optional; the two buttons and the arrow keys do the same thing","The why line is read out by screen readers (live region)","Wrong side is ruled out, so nobody gets stuck"],
+  opt:"Also plays as two buckets, a conveyor belt, or stamps. Section close shows the learner's first-time score as a shift log stamp."},
+ {k:"estimate",sec:1,name:"Queue density",tag:"officer",obj:"Judge how crowded the queue at your search lane is.",fn:demoEstimate,title:"How crowded is your queue?",src:"Security concept · mechanic from a live supervisor lesson",
+  why:"Officers at entry lanes see the queue build before anyone else. Quick counts on a top-down view train the eye to judge it, so they call it in early, as your plan says.",
+  adult:"A worked method in the feedback (count one 1 m square), then varied practice in a new order each time. Your own thresholds go in the feedback and the takeaway.",
+  acc:["The picture has a text alternative with the exact count","'Nearly' feedback for one band out, not just wrong","Works without colour"],
+  opt:"A second step asks what to do at each level, from your plan. Can use real overhead photos of your own entry lanes."},
+ {k:"hotspot",sec:1,name:"Pre-opening sweep",tag:"officer",obj:"Find security issues in the search area before the lanes open.",fn:demoHotspot,title:"Find the four security issues",src:"Security concept · mechanic from a live lesson",
+  why:"A pre-opening sweep is a visual search for ways in without a search and anything left unsecured. Finding issues on a plan of the search area rehearses the walk before the gates open.",
+  adult:"Discovery first, explanation second. A hint appears after three misses, so learners struggle just enough and are never stuck.",
+  acc:["Full list view for keyboard and screen-reader users","Every area, including the safe ones, is focusable with Tab and Enter","Found hazards are ringed and listed with numbers, not only coloured"],
+  opt:"Runs on your own site plans or photos of your entry areas, built from your sweep checklist, one target at a time or several pictures in turn."},
+ {k:"branch",sec:1,name:"Branching scenario",tag:"officer",obj:"Calm a ticketless fan without escalating.",fn:demoBranch,title:"The ticketless fan at Gate 7",src:"Security concept · branching mechanic from a live lesson",
+  why:"Conflict skills are learned by feeling the consequence. A scene with a clear outcome badge makes a bad choice memorable without risk to anyone.",
+  adult:"Kolb's cycle in one screen: act, see the result, reflect, learn the rule. The confidence check surfaces confident-but-wrong instincts, the most dangerous kind on a gate.",
+  acc:["Outcome shown by a large tick, cross or ! and words, never only colour","A bad outcome greys out the scene, readable in both themes","Try again is always on offer"],
+  opt:"The confidence check runs on the first pick only, to capture the gut reaction. Later screens can change with the learner's earlier choice. Story score with bonus points for the best path. Confidence ratings can be reported to the LMS."},
+ {k:"chat",name:"Chat + mood meter",tag:"steward",obj:"Use words that calm an upset fan.",fn:demoChat,title:"Gate closed. Calm the fan.",src:"Marshal lessons · hospitality and de-escalation · generic practice, your de-escalation guidance replaces it",
+  why:"In customer service the words are the skill. A live mood meter shows how each sentence lands, so learners hear the difference between empathy and blame.",
+  adult:"Learning by doing, safely. Three endings (calm, tense, escalated) reward the full conversation, not one lucky answer.",
+  acc:["The meter shows the mood in words, with an ARIA meter role","Options are full sentences, in a new order each turn","No timer"],
+  opt:"Group-chat version for team messaging, phone-chat version for supervisor briefings. Recorded voice per line on request."},
+ {k:"order",name:"Sequence builder",tag:"officer",obj:"Make an urgent radio call in the right order.",fn:demoOrder,title:"Put the radio call in order",src:"Supervisor lesson · Radio net under pressure",
+  why:"Generic practice here; your radio protocol replaces it. Radio discipline is a fixed sequence. Building the call piece by piece, with the spoken words appearing, ties the structure to the real phrasing.",
+  adult:"Each wrong tap explains why that step sits where it does, so learners understand the logic, not just memorise an order.",
+  acc:["Tap only, no dragging","The built call stays on screen as a numbered list","Feedback in a live region"],
+  opt:"Plays as a list with up and down arrows, a stack, or a path. Pairs with a listen-and-choose audio challenge for radio phrases."}
+];
+const tabs=$("#tabs"),labScr=$("#labScr"),notes=$("#labNotes");
+tabs.innerHTML=LAB.map((d,i)=>(i===0?`<span class="tabgrp" aria-hidden="true">Security</span>`:"")+(i===9?`<span class="tabgrp" aria-hidden="true">Transferable · from live lessons</span>`:"")+`<button class="tab ${d.sec?"sec":""}" role="tab" id="t-${d.k}" aria-controls="labScr" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${d.name}<small>${d.tag}</small></button>`).join("");
+function openLab(i,focus){
+  const d=LAB[i];
+  tabs.querySelectorAll(".tab").forEach((t,k)=>{t.setAttribute("aria-selected",k===i);t.tabIndex=k===i?0:-1;});
+  if(focus) tabs.querySelectorAll(".tab")[i].focus();
+  labScr.setAttribute("aria-labelledby","t-"+d.k);
+  labScr.dataset.obj=d.obj||"";labScr.dataset.sample="1";
+  d.fn(labScr);
+  notes.innerHTML=`<div><p class="eyebrow">${esc(d.src)}</p><h3 style="margin-top:8px">${esc(d.title)}</h3></div>
+   <dl style="margin:0;display:grid;gap:14px">
+    <div class="note"><dt>Why this mechanic</dt><dd>${esc(d.why)}</dd></div>
+    <div class="note"><dt>Adult learning</dt><dd>${esc(d.adult)}</dd></div>
+    <div class="note"><dt>Accessibility</dt><dd><ul>${d.acc.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></dd></div>
+    <div class="note"><dt>Options for you</dt><dd>${esc(d.opt)}</dd></div>
+   </dl>`;
+}
+tabs.querySelectorAll(".tab").forEach((t,i)=>{t.onclick=()=>openLab(i);
+  t.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();openLab((i+(e.key==="ArrowRight"?1:LAB.length-1))%LAB.length,true);}};});
+liveFor(labScr);liveFor($("#heroScr"));liveFor($("#mechScr"));
+document.documentElement.lang="en";
+openLab(0);
+$("#heroScr").dataset.obj="Check an accreditation pass and refuse entry correctly.";$("#heroScr").dataset.sample="1";
+demoPass($("#heroScr"));
+$("#mechScr").dataset.sample="1";$("#mechScr").dataset.obj="Help a visitor when you don't know the answer.";
+
+/* ---------- hook video ---------- */
+const hv=$("#hook"),hp=$("#hookPlay"),hs=$("#hookSound");
+if(hv){
+  hp.onclick=()=>{if(hv.paused){hv.play().catch(()=>{});}else hv.pause();};
+  hv.addEventListener("play",()=>hp.textContent="❚❚ Pause");
+  hv.addEventListener("pause",()=>hp.textContent="▶ Play the hook");
+  const HOOK_CUES=[[4.6, 8.6, "Xin chào, and welcome to Vietnam!"], [8.6, 12.6, "Welcome to the team!\nWe're really glad you're here."], [12.6, 15.6, "Soon, all eyes will be on Hanoi."], [15.6, 20.6, "Thousands of fans from Vietnam and around\nthe world will come through our gates,"], [20.6, 22.6, "and we'll be the first to welcome them."], [22.6, 25.6, "Every one of them trusts us to keep them safe."], [25.6, 28.6, "That's our job, and it really matters."], [28.6, 30.6, "In this course, you'll learn the basics."], [30.6, 32.6, "Checking people and bags at the gate,"], [32.6, 36.6, "watching the crowd, and knowing what\nto do when something goes wrong,"], [36.6, 40.6, "all while ensuring maximum safety\nand enjoyment for our guests."], [40.6, 42.6, "The lessons are short."], [42.6, 46.6, "Do them on your phone, at your own pace,\nwherever you are."], [47.6, 49.6, "Ready? Let's get started!"], [49.6, 55.0, "See you at the stadium! Hẹn gặp lại!"]];
+  let capTrack=null;try{capTrack=hv.addTextTrack("captions","English","en");HOOK_CUES.forEach(c=>capTrack.addCue(new VTTCue(c[0],c[1],c[2])));capTrack.mode="showing";}catch(e){}
+  const hc=$("#hookCC");const tr=()=>capTrack;
+  hc.onclick=()=>{const t=tr();if(!t)return;const on=t.mode!=="showing";t.mode=on?"showing":"hidden";hc.setAttribute("aria-pressed",String(on));hc.textContent=on?"CC on":"CC off";};
+  const hd=$("#hookDesc"),ht=$("#hookText");hd.onclick=()=>{ht.hidden=!ht.hidden;hd.setAttribute("aria-expanded",String(!ht.hidden));};
+  const hu=$("#hookUnmute");
+  const syncSound=()=>{hs.setAttribute("aria-pressed",String(!hv.muted));hs.textContent=hv.muted?"Sound off":"Sound on";hu.hidden=!hv.muted||hv.paused;};
+  hv.addEventListener("volumechange",syncSound);hv.addEventListener("play",syncSound);hv.addEventListener("pause",syncSound);
+  let wantSound=true;
+  hs.onclick=()=>{hv.muted=!hv.muted;wantSound=!hv.muted;if(!hv.muted&&hv.paused)hv.play().catch(()=>{});syncSound();};
+  hu.onclick=()=>{hv.muted=false;wantSound=true;hv.play().catch(()=>{});syncSound();};
+  /* sound on by default: try with sound; if the browser blocks it, play muted and turn sound on at the first tap or key press anywhere */
+  const startHook=()=>{hv.muted=!wantSound;hv.play().then(syncSound).catch(()=>{hv.muted=true;hv.play().catch(()=>{});syncSound();});};
+  /* no autoplay: the film starts only when the viewer presses Play, with sound on; it pauses if scrolled away */
+  hp.onclick=()=>{if(hv.paused)startHook();else hv.pause();};
+  const hb=$("#hookBig");hb.onclick=()=>startHook();hv.addEventListener("click",()=>{if(!hv.paused)hv.pause();});
+  const syncBig=()=>{hb.hidden=!hv.paused;};hv.addEventListener("play",syncBig);hv.addEventListener("pause",syncBig);hv.addEventListener("ended",()=>{syncBig();hb.querySelector("span").textContent="↺ Play again";hb.setAttribute("aria-label","Play the film again");hp.textContent="↺ Play again";});syncBig();
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!hv.paused)hv.pause();}),{threshold:0}).observe(hv);
+  }
+}
+
+/* ---------- MECHANIC switcher ---------- */
+const MQ={opts:[
+ {t:"Guess the direction so they aren't kept waiting",i:"walk",tone:"bad",f:"A wrong guess sends them the wrong way, often far, and they lose trust in every officer after you."},
+ {t:"Check your venue map or ask control, then guide them",i:"map",tone:"good",f:"Best. It takes a few seconds and they get the right answer. That's how you learn the venue too."},
+ {t:"Send them to the Info Point",i:"info",tone:"mid",f:"Better than guessing, but it adds a walk and a queue. Check first; send them on only if you can't find out."}]};
+function drawMech(m){
+  const scr=$("#mechScr");
+  const o=MQ.opts;
+  let inner;
+  if(m==="tiles") inner=`<div class="tiles">${o.map((x,k)=>`<button class="opt" data-k="${k}">${ic(x.i,"")}<span>${esc(x.t)}</span></button>`).join("")}</div>`;
+  else if(m==="doors") inner=`<div class="doors">${o.map((x,k)=>`<button class="opt" data-k="${k}"><i>${k+1}</i><span>${esc(x.t)}</span></button>`).join("")}</div>`;
+  else if(m==="chat") inner=`<div class="opts chatopts">${o.map((x,k)=>`<button class="opt" data-k="${k}">“${["Erm, I think it's that way, past the stairs.","Let me check the map for you. One moment.","The Info Point will know. It's down there."][k]}”</button>`).join("")}</div>`;
+  else inner=`<div class="opts">${o.map((x,k)=>`<button class="opt" data-k="${k}"><b>${"ABC"[k]}</b><span>${esc(x.t)}</span></button>`).join("")}</div>`;
+  const b=shell(scr,{kick:"Guest service",dots:[1,1,0],cur:1,body:`
+    <p class="kick">Mechanic: ${m==="chat"?"speech":m}</p>
+    <h3 class="sh">Where's the prayer room?</h3>
+    <div class="lead">A family asks you for the nearest prayer room. You're not sure where it is.</div>
+    <div class="q">What do you <b>do</b>?</div>${inner}<div class="fb"></div>`});
+  const fb=$(".fb",b);
+  b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{const k=+x.dataset.k,O=o[k];
+    if(O.tone==="good"){b.querySelectorAll(".opt").forEach(y=>y.disabled=true);x.classList.add("picked");fb.innerHTML=fbHTML("good",O.f,"Best answer.");}
+    else{x.disabled=true;fb.innerHTML=fbHTML(O.tone,O.f+" There is a better answer. Try again.",O.tone==="mid"?"Nearly.":"Not this one.");}});
+}
+$("#seg").querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
+  $("#seg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===btn));drawMech(btn.dataset.m);});
+drawMech("list");
+
+/* ---------- BUILDER ---------- */
+const G={
+ aud:{type:"checkbox",items:[["front","Security officers",1],["search","Search & screening teams",0],["sup","Supervisors & team leaders",1],["ctrl","Control room & CCTV",0],["stew","Stewards & volunteers",0]]},
+ len:{type:"radio",items:[["3","3–5 minutes",0],["8","5–10 minutes",1],["13","10–15 minutes",0]]},
+ media:{type:"radio",items:[["still","Illustrated stills + voice",0],["ai","Generated video, one consistent cast",1],["photo","Your own photos and plans",0]]},
+ lang:{type:"checkbox",items:[["en","English",1],["fr","French",0],["es","Spanish",0],["more","Other languages",0]]},
+ assess:{type:"checkbox",items:[["diag","Diagnostic",1],["prac","Practice, retry until right",1],["quiz","Module quiz from a pool",1],["final","Scenario final",1]]},
+ mot:{type:"checkbox",items:[["xp","Points & levels",1],["badge","Badges",1],["league","Team league",0],["streak","Streaks",0]]},
+ del:{type:"checkbox",items:[["s12","SCORM 1.2",1],["s04","SCORM 2004",0],["xapi","xAPI",0],["web","Web link, no LMS",0],["aid","Offline job aids",1],["rep","Readiness reporting",1],["upk","Content updates after go-live",1]]}
+};
+document.querySelectorAll(".picks").forEach(p=>{const g=G[p.dataset.g];
+  p.innerHTML=g.items.map(([v,l,on])=>`<label><input type="${g.type}" name="${p.dataset.g}" id="b-${p.dataset.g}-${v}" value="${v}" ${on?"checked":""}><span>${esc(l)}</span></label>`).join("");});
+const lbl=(g,v)=>G[g].items.find(x=>x[0]===v)[1];
+function sketch(){
+  const f=new FormData($("#bform"));const get=g=>f.getAll(g);
+  const aud=get("aud"),len=get("len")[0]||"8",media=get("media")[0]||"ai",lang=get("lang"),as=get("assess"),mot=get("mot"),del=get("del");
+  const HRS={front:8,search:3,sup:5,ctrl:3,stew:4};
+  const hours=aud.reduce((a,v)=>a+(HRS[v]||6),0)||6;
+  $("#sTitle").textContent=aud.length?aud.map(a=>lbl("aud",a).split(" ")[0]).join(" + ")+" pathway"+(aud.length>1?"s":""):"Choose who is learning";
+  const mins={"3":4,"8":8,"13":12}[len];
+  const lessons=Math.round(hours*60/mins);
+  const weeks=2+Math.ceil(lessons/8);
+  $("#sEst").innerHTML=`~${lessons} micro-lessons<small>About ${hours} hours of e-learning across ${aud.length||1} pathway${aud.length>1?"s":""}, at ~${mins} min a lesson. After discovery and a pilot, lessons go live in waves, on a schedule we agree with you.</small>`;
+  const L=[];
+  L.push(`${lang.length||1} language${lang.length>1?"s":""}: ${lang.map(v=>lbl("lang",v)).join(", ")||"English"}`);
+  L.push(`${lbl("media",media)}${media==="ai"?", checked for culture and continuity on every clip":media==="photo"?", using your own venue photos and plans":""}`);
+  L.push(`Mechanics matched to each topic from 40 interaction types`);
+  if(as.length)L.push(`Assessment: ${as.map(v=>lbl("assess",v).toLowerCase()).join(", ")}`);
+  if(mot.length)L.push(`Motivation: ${mot.map(v=>lbl("mot",v).toLowerCase()).join(", ")}. Never for speed`);
+  if(del.length)L.push(`Delivery: ${del.map(v=>lbl("del",v)).join(", ")}`);
+  L.push(`WCAG 2.2 AA, tested on every screen`);
+  $("#sList").innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join("");
+}
+$("#bform").addEventListener("change",sketch);sketch();
+
+
+/* ---------- metric counters ---------- */
+(()=>{const els=[...document.querySelectorAll(".metrics b")];if(!els.length||reduce||!("IntersectionObserver" in window))return;
+  const parse=t=>{const m=t.match(/^([^0-9]*)([0-9][0-9,]*)(.*)$/);return m?{pre:m[1],n:+m[2].replace(/,/g,""),post:m[3],comma:m[2].includes(",")}:null;};
+  const fmt=(v,c)=>c?v.toLocaleString("en-GB"):String(v);
+  const run=el=>{const d=parse(el.dataset.final);if(!d)return;const dur=1600,t0=performance.now();
+    const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3),v=Math.round(d.n*e);el.textContent=d.pre+fmt(v,d.comma)+(k===1?d.post:"");if(k<1)requestAnimationFrame(step);else el.textContent=el.dataset.final;};
+    requestAnimationFrame(step);};
+  els.forEach(el=>{el.dataset.final=el.textContent;el.setAttribute("aria-label",el.textContent);});
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();els.forEach((el,i)=>setTimeout(()=>run(el),i*90));}},{threshold:.3});
+  io.observe(document.querySelector(".metrics"));
+})();
+
+
+/* ---------- (skins below) */
+/* ---------- UI theme builder ---------- */
+(()=>{const ph=$("#skinPhone"),scr=$("#skinScr");if(!ph)return;
+  const P={
+   vietnam:{primary:"#C8102E",accent:"#C8960C",bg:"#FFFBF2",head:"Arial Narrow",body:"Trebuchet MS",radius:12,size:100,note:"Vietnam red and gold: red for headings and structure, gold for buttons, on a warm cream background."},
+   jam:{primary:"#402978",accent:"#653BB8",bg:"#FFFFFF",head:"Arial Narrow",body:"Trebuchet MS",radius:10,size:100,note:"JAM Training: the house style used on this page."},
+   client:{primary:"#0B3B66",accent:"#E35205",bg:"#FFFFFF",head:"Archivo Narrow",body:"Source Sans 3",radius:12,size:100,note:"A client's own palette: navy structure with orange actions."},
+   fresh:{primary:"#0E6E6E",accent:"#F4B400",bg:"#FFFDF6",head:"Georgia",body:"Verdana",radius:16,size:100,note:"Teal and warm cream with a serif heading: friendlier, softer."},
+   formal:{primary:"#1F2A44",accent:"#1F2A44",bg:"#FFFFFF",head:"Times New Roman",body:"Segoe UI",radius:0,size:100,note:"Square corners and a classic serif for a formal, corporate feel."},
+   contrast:{primary:"#FFE600",accent:"#FFE600",bg:"#000000",head:"Arial Narrow",body:"Verdana",radius:6,size:110,note:"High contrast for low vision. Can be offered as a learner setting."},
+   dark:{primary:"#BBA6F2",accent:"#A98BF0",bg:"#181E30",head:"Arial Narrow",body:"Trebuchet MS",radius:10,size:100,note:"Dark mode: easier on the eyes at night or in dim control rooms."},
+   large:{primary:"#402978",accent:"#653BB8",bg:"#FFFFFF",head:"Arial Narrow",body:"Verdana",radius:12,size:125,note:"Larger text and bigger buttons, with nothing cut off."}};
+  const hex2rgb=h=>{h=h.replace("#","");return[0,2,4].map(i=>parseInt(h.substr(i,2),16));};
+  const rgb2hex=a=>"#"+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,"0")).join("").toUpperCase();
+  const mix=(a,b,t)=>{const A=hex2rgb(a),B=hex2rgb(b);return rgb2hex(A.map((v,i)=>v+(B[i]-v)*t));};
+  const lum=h=>{const c=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  const readable=(fg,bg,min)=>{let c=fg,k=0;const toward=lum(bg)<.4?"#FFFFFF":"#000000";while(ratio(c,bg)<min&&k<20){c=mix(c,toward,.12);k++;}return c;};
+  const el=id=>document.getElementById(id);
+  const inputs={primary:el("tbPrimary"),accent:el("tbAccent"),bg:el("tbBg"),head:el("tbHead"),body:el("tbBody"),radius:el("tbRadius"),size:el("tbSize")};
+  const fam=f=>`"${f}",Arial,sans-serif`;
+  function apply(v){
+    const dark=lum(v.bg)<.4,ink=dark?"#F2F3F5":"#181E30";
+    const pitch=readable(v.primary,v.bg,4.5),signal=v.accent,sInk=ratio("#FFFFFF",signal)>=ratio("#000000",signal)?"#FFFFFF":"#111111";
+    const vars={"--surface":v.bg,"--paper":v.bg,"--ink":ink,"--sunk":mix(v.bg,ink,.07),"--line":mix(v.bg,ink,.2),"--muted":mix(v.bg,ink,.68),
+      "--pitch":pitch,"--pitch-soft":mix(v.bg,v.primary,.12),"--signal":signal,"--signal-ink":sInk,"--signal-soft":mix(v.bg,signal,.12),
+      "--hivis":mix(v.bg,signal,.24),"--hivis-ink":ink,"--dot":pitch,"--f-display":fam(v.head),"--f-body":fam(v.body),"--f-mono":fam(v.head),
+      "--ui-r":v.radius+"px","--ui-zoom":(v.size/100).toFixed(2)};
+    Object.entries(vars).forEach(([k,val])=>ph.style.setProperty(k,val));
+    ph.classList.add("rounded-custom");
+    el("tbRadiusV").textContent=v.radius+" px";el("tbSizeV").textContent=v.size+"%";
+    document.querySelectorAll(".tb .hex").forEach(h=>h.textContent=inputs[{tbPrimary:"primary",tbAccent:"accent",tbBg:"bg"}[h.dataset.for]].value.toUpperCase());
+    const r1=ratio(ink,v.bg),r2=ratio(sInk,signal),r3=ratio(pitch,v.bg),r4=ratio(vars["--muted"],v.bg),r5=ratio(signal,v.bg),edge=r5<3;
+    ph.style.setProperty("--btn-edge",edge?ink:"transparent");
+    const chip=(ok,t)=>`<span class="chk ${ok?"ok":"no"}">${ok?"✓":"!"} ${t}</span>`;
+    el("tbChecks").innerHTML=chip(r1>=4.5,"Text "+r1.toFixed(1)+":1")+chip(r2>=4.5,"Buttons "+r2.toFixed(1)+":1")+chip(r3>=3,"Headings "+r3.toFixed(1)+":1")+chip(r4>=4.5,"Small text "+r4.toFixed(1)+":1")+chip(true,edge?"Button edge "+r5.toFixed(1)+":1, border added":"Button edge "+r5.toFixed(1)+":1");
+    const adj=pitch.toUpperCase()!==v.primary.toUpperCase();const nt=el("skinNote");nt.dataset.adj=adj?"1":"";if(adj&&!nt.textContent.includes("adjusted"))nt.textContent+=" Heading colour adjusted from "+v.primary.toUpperCase()+" to "+pitch+" so it stays readable.";
+    el("tbOut").value=JSON.stringify({brandColour:v.primary.toUpperCase(),buttonColour:v.accent.toUpperCase(),background:v.bg.toUpperCase(),headingFont:v.head,bodyFont:v.body,cornerRadiusPx:+v.radius,textSizePercent:+v.size},null,2);
+  }
+  const read=()=>({primary:inputs.primary.value,accent:inputs.accent.value,bg:inputs.bg.value,head:inputs.head.value,body:inputs.body.value,radius:+inputs.radius.value,size:+inputs.size.value});
+  function load(name){const v=P[name];inputs.primary.value=v.primary.toLowerCase();inputs.accent.value=v.accent.toLowerCase();inputs.bg.value=v.bg.toLowerCase();inputs.head.value=v.head;inputs.body.value=v.body;inputs.radius.value=v.radius;inputs.size.value=v.size;
+    document.querySelectorAll(".skins button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.preset===name)));el("skinNote").textContent=v.note;apply(read());}
+  Object.values(inputs).forEach(i=>i.addEventListener("input",()=>{document.querySelectorAll(".skins button").forEach(x=>x.setAttribute("aria-pressed","false"));el("skinNote").textContent="Your custom style. The checks above show whether it still meets WCAG AA contrast.";apply(read());}));
+  document.querySelectorAll(".skins button").forEach(b=>b.onclick=()=>load(b.dataset.preset));
+  el("tbReset").onclick=()=>load("vietnam");
+  el("tbCopy").onclick=async()=>{const out=el("tbOut");out.hidden=false;try{await navigator.clipboard.writeText(out.value);el("tbCopy").textContent="Copied ✓";}catch(e){out.select();el("tbCopy").textContent="Select and copy below";}setTimeout(()=>el("tbCopy").textContent="Copy these settings",2500);};
+  scr.dataset.obj="Decide if an unattended item is suspicious.";scr.dataset.sample="1";liveFor(scr);demoHOT(scr);load("vietnam");
+})();
+
+/* ---------- learning-journey stepper: one stage at a time ---------- */
+(()=>{const box=$("#proof .shots");if(!box)return;const figs=[...box.querySelectorAll(".shot")],steps=[...document.querySelectorAll("#proof .jstep")];
+  const prev=$("#proof .navbtn.prev"),next=$("#proof .navbtn.next"),all=$("#proof .showall");let stage=1;
+  const show=st=>{stage=Math.max(1,Math.min(6,st));if(typeof closePops==="function")closePops();
+    figs.forEach(f=>{f.hidden=+f.dataset.stage!==stage;});if(all){all.setAttribute("aria-pressed","false");all.textContent="Show all 11 screens";}
+    steps.forEach(b=>{const n=+b.dataset.stage;b.classList.toggle("done",n<stage);if(n===stage)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+    box.scrollLeft=0;prev.disabled=stage===1;next.disabled=stage===6&&box.scrollWidth<=box.clientWidth+6;
+    prev.setAttribute("aria-label",stage>1?"Previous stage: "+steps[stage-2].querySelector(".lab").textContent:"Previous stage");
+    next.setAttribute("aria-label",stage<6?"Next stage: "+steps[stage].querySelector(".lab").textContent:"Next stage");};
+  steps.forEach(b=>b.onclick=()=>show(+b.dataset.stage));
+  if(all)all.onclick=()=>{if(all.getAttribute("aria-pressed")==="true"){show(stage);return;}figs.forEach(f=>f.hidden=false);steps.forEach(b=>{b.classList.remove("done");b.removeAttribute("aria-current");});box.scrollLeft=0;prev.disabled=false;next.disabled=false;all.setAttribute("aria-pressed","true");all.textContent="Back to one stage";};
+  const vis=()=>figs.filter(f=>!f.hidden);
+  next.onclick=()=>{if(box.scrollLeft+box.clientWidth<box.scrollWidth-6){const w=(vis()[0]?.offsetWidth||240)+20;box.scrollBy({left:w,behavior:reduce?"auto":"smooth"});}else show(stage+1);};
+  prev.onclick=()=>{if(box.scrollLeft>6){const w=(vis()[0]?.offsetWidth||240)+20;box.scrollBy({left:-w,behavior:reduce?"auto":"smooth"});}else show(stage-1);};
+  box.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();show(stage+1);}if(e.key==="ArrowLeft"){e.preventDefault();show(stage-1);}});
+  show(1);
+})();
+
+/* ---------- interactive screenshots ---------- */
+const PINS={
+ "branch":[[86,3,"Your logo and colours. The engine themes every client."],[50,40,"Scene first: a real moment before any teaching."],[50,90,"Answers stay white with a frame. Right and wrong never rely on colour alone."]],
+ "hot-sort":[[50,48,"Progress dashes keep all ten items in view."],[50,61,"Realistic venue pictures with one consistent look."],[50,97,"Icons and words on every choice, for low literacy. No clock."]],
+ "order":[[50,43,"One plain instruction per screen."],[50,50,"The answer builds up in place as you tap."],[50,70,"Big tap targets; dragging is never needed."]],
+ "radio-build":[[30,35,"A recurring character carries the story."],[20,59,"Each part of the message is labelled."],[60,73,"Good and poor phrasing side by side, so the difference is clear."]],
+ "markmoment":[[50,33,"The objective is shown on every topic."],[50,75,"Captions on by default."],[22,94,"Learner controls: play, rewind 5 seconds, mark."]],
+ "audio-drill":[[50,33,"The objective in plain words."],[50,50,"Eight messages; each ticks off when done."],[50,63,"Choices unlock only after the learner has listened."]],
+ "where-stand":[[50,42,"One moment at a time: 1 of 4."],[50,60,"Tap the place on a realistic venue picture."],[82,78,"Describe image: a text route for screen-reader users."]],
+ "sort":[[50,41,"A clear count: card 1 of 7."],[50,50,"One decision per card."],[50,63,"Two large, equal buttons."]],
+ "watch-video":[[50,26,"Overview, a read-only summary and resources: learners choose how to take it in."],[50,35,"One line says what to watch for, so attention goes to the right thing."],[50,55,"A short worked example, captions on, before any practice."]],
+ "teach-rule":[[50,31,"The objective, in plain words, on the first screen of every topic."],[50,48,"A picture that matches the words, never decoration."],[50,74,"Two or three short lines with icons, read aloud by voice-over."]],
+ "section-close":[[50,31,"A clear tick: the section is done."],[50,47,"The one takeaway to carry onto the shift."],[50,56,"Progress through the lesson, always in view."]]
+};
+function closePops(){document.querySelectorAll(".pop").forEach(x=>x.remove());document.querySelectorAll(".pin").forEach(x=>x.setAttribute("aria-pressed","false"));}
+document.addEventListener("click",closePops);document.addEventListener("keydown",e=>{if(e.key==="Escape")closePops();});
+document.querySelectorAll(".shot[data-shot]").forEach(f=>{
+  const ph=f.querySelector(".ph"),note=f.querySelector(".pin-note"),list=PINS[f.dataset.shot]||[];
+  list.forEach((p,k)=>{const b=document.createElement("button");b.type="button";b.className="pin";b.textContent=k+1;b.style.left=p[0]+"%";b.style.top=p[1]+"%";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Design note "+(k+1)+": "+p[2]);
+    b.onclick=e=>{e.stopPropagation();const was=b.getAttribute("aria-pressed")==="true";closePops();if(was)return;b.setAttribute("aria-pressed","true");note.textContent=(k+1)+". "+p[2];
+      const pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Design note "+(k+1));
+      const below=p[1]<62;pop.classList.add(below?"below":"above");
+      const left=Math.max(30,Math.min(70,p[0]));pop.style.left=left+"%";pop.style.setProperty("--ax",(50+(p[0]-left)*1.6)+"%");
+      if(below)pop.style.top="calc("+p[1]+"% + 22px)";else pop.style.bottom="calc("+(100-p[1])+"% + 22px)";
+      pop.innerHTML="<b>WHY · "+(k+1)+" OF "+list.length+"</b>"+esc(p[2])+'<button type="button" aria-label="Close">✕</button>';
+      pop.querySelector("button").onclick=ev=>{ev.stopPropagation();closePops();b.focus();};pop.onclick=ev=>ev.stopPropagation();
+      ph.appendChild(pop);};ph.appendChild(b);});
+});
+
+/* ---------- navigation ---------- */
+const openFor=id=>{if(!id)return;const el=document.getElementById(id);if(!el)return;const d=el.matches("details")?el:el.querySelector("details.acc")||el.closest("details.acc");if(d&&!d.open)d.open=true;};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);openFor(id);});
+window.addEventListener("hashchange",()=>openFor(location.hash.slice(1)));
+openFor(location.hash.slice(1));
+const ex=$("#expandAll");const accs=[...document.querySelectorAll("details.acc")];
+ex.onclick=()=>{const open=!accs.every(d=>d.open);accs.forEach(d=>d.open=open);ex.textContent=open?"Collapse all":"Expand all";ex.setAttribute("aria-expanded",String(open));};
+accs.forEach(d=>d.addEventListener("toggle",()=>{const all=accs.every(x=>x.open);ex.textContent=all?"Collapse all":"Expand all";ex.setAttribute("aria-expanded",String(all));}));
+const navLinks=[...document.querySelectorAll("#topnav a")];
+const targets=navLinks.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+const accIds=new Set(accs.map(d=>d.closest("section").id));
+function spy(){
+  const y=window.scrollY+120;let cur=null;
+  targets.forEach(t=>{if(t.offsetTop<=y)cur=t.id;});
+  const lastAcc=[...accIds].map(id=>document.getElementById(id)).filter(t=>t.offsetTop<=y).length;
+  if(lastAcc)cur="detail";
+  navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+cur;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});
+  const on=navLinks.find(a=>a.classList.contains("on"));const nav=$("#topnav");
+  if(on&&nav.scrollWidth>nav.clientWidth){const l=on.offsetLeft-nav.clientWidth/2+on.clientWidth/2;nav.scrollLeft=l;}
+  $("#totop").hidden=window.scrollY<900;
+}
+let spyT=0;window.addEventListener("scroll",()=>{if(!spyT)spyT=requestAnimationFrame(()=>{spyT=0;spy();});},{passive:true});spy();
+$("#totop").onclick=()=>{window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});(document.querySelector(".skip")||document.body).focus?.();};
+
+$("#sDate").textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase();
+})();
+</script>
+
+</html>
